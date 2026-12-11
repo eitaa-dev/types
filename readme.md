@@ -1,14 +1,17 @@
 <div dir="rtl" align="right">
 <div align="center">
 
+<div dir="ltr" align="center">
+
 # 🚀 @eitaa/webapp-types
+</div>
 
 [![npm version](https://img.shields.io/npm/v/@eitaa/webapp-types.svg)](https://www.npmjs.com/package/@eitaa/webapp-types)
 [![npm downloads](https://img.shields.io/npm/dm/@eitaa/webapp-types.svg)](https://www.npmjs.com/package/@eitaa/webapp-types)
 [![license](https://img.shields.io/npm/l/@eitaa/webapp-types.svg)](https://github.com/eitaa-dev/types/blob/main/LICENSE)
 [![typescript](https://img.shields.io/badge/TypeScript-5.4%2B-blue.svg)](https://www.typescriptlang.org/)
 
-**تایپ‌های رسمی، فوق‌العاده سبک و کامل برای کیت توسعه برنامه در پیام‌رسان ایتا**
+**تایپ‌های رسمی، فوق‌العاده سبک و کامل برای کیت توسعه برنامک در پیام‌رسان ایتا**
 
 [نصب](#-نصب) • [نحوه استفاده](#-نحوه-استفاده) • [مستندات](#-مستندات-رسمی) • [نمونه‌ها](#-نمونه-کد-کاربردی)
 
@@ -16,7 +19,7 @@
 
 ## 📖 درباره پکیج
 
-این پکیج شامل تعاریف تایپ (Type Definitions) رسمی و کامل برای **[کیت توسعه برنامه در پیام‌رسان ایتا (JsSDK)](https://developer.eitaa.com/docs/Develop/JsSDK)** است.
+این پکیج شامل تعاریف تایپ (Type Definitions) رسمی و کامل برای **[کیت توسعه برنامک در پیام‌رسان ایتا (JsSDK)](https://developer.eitaa.com/docs/Develop/JsSDK)** است.
 
 ### ✨ ویژگی‌ها
 
@@ -432,6 +435,6 @@ window.Eitaa.WebApp.openLink('https://payment-gateway.com/pay', {
 
 <div align="center">
 
-**⭐ اگر این پکیج برای شما مفید بود، لطفاً در GitHub به ما ستاره بدهید! ⭐**
+**⭐ اگر این پکیج برای شما مفید بود، لطفاً در GitHub به من ستاره بدهید! ⭐**
 </div>
 </div>
