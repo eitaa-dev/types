@@ -28,6 +28,27 @@ export interface ThemeParams {
   /** Header background color in `#RRGGBB` format. CSS: `var(--tg-theme-header-bg-color)` */
   header_bg_color?: string;
 
+  /** Accent text color in `#RRGGBB` format. CSS: `var(--tg-theme-accent-text-color)` */
+  accent_text_color?: string;
+
+  /**
+   * Section background color in `#RRGGBB` format. CSS: `var(--tg-theme-section-bg-color)`
+   * @remarks Recommended to use together with `secondary_bg_color`.
+   */
+  section_bg_color?: string;
+
+  /** Section header text color in `#RRGGBB` format. CSS: `var(--tg-theme-section-header-text-color)` */
+  section_header_text_color?: string;
+
+  /** Section separator color in `#RRGGBB` format. CSS: `var(--tg-theme-section-separator-color)` */
+  section_separator_color?: string;
+
+  /** Subtitle text color in `#RRGGBB` format. CSS: `var(--tg-theme-subtitle-text-color)` */
+  subtitle_text_color?: string;
+
+  /** Destructive action text color in `#RRGGBB` format. CSS: `var(--tg-theme-destructive-text-color)` */
+  destructive_text_color?: string;
+
   /** Bottom bar background color in `#RRGGBB` format. CSS: `var(--tg-theme-bottom-bar-bg-color)` */
   bottom_bar_bg_color?: string;
 }

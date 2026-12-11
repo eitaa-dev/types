@@ -4,26 +4,23 @@
 <div dir="ltr" align="center">
 
 # 🚀 @eitaa/webapp-types
+
 </div>
 
-[![npm version](https://img.shields.io/npm/v/@eitaa/webapp-types.svg)](https://www.npmjs.com/package/@eitaa/webapp-types)
-[![npm downloads](https://img.shields.io/npm/dm/@eitaa/webapp-types.svg)](https://www.npmjs.com/package/@eitaa/webapp-types)
-[![license](https://img.shields.io/npm/l/@eitaa/webapp-types.svg)](https://github.com/eitaa-dev/types/blob/main/LICENSE)
-[![typescript](https://img.shields.io/badge/TypeScript-5.4%2B-blue.svg)](https://www.typescriptlang.org/)
+**تایپ‌های کامل، دقیق و فوق‌العاده سبک برای کیت توسعه برنامک در پیام‌رسان ایتا — منطبق بر مستندات رسمی**
 
-**تایپ‌های رسمی، فوق‌العاده سبک و کامل برای کیت توسعه برنامک در پیام‌رسان ایتا**
-
-[نصب](#-نصب) • [نحوه استفاده](#-نحوه-استفاده) • [مستندات](#-مستندات-رسمی) • [نمونه‌ها](#-نمونه-کد-کاربردی)
+نصب • نحوه استفاده • مستندات • نمونه‌ها
 
 </div>
 
 ## 📖 درباره پکیج
 
-این پکیج شامل تعاریف تایپ (Type Definitions) رسمی و کامل برای **[کیت توسعه برنامک در پیام‌رسان ایتا (JsSDK)](https://developer.eitaa.com/docs/Develop/JsSDK)** است.
+این پکیج شامل تعاریف تایپ (Type Definitions) کامل و منطبق بر مستندات رسمی برای **کیت توسعه برنامک در پیام‌رسان ایتا (JsSDK)** است.
 
 ### ✨ ویژگی‌ها
 
 - 🎯 **تایپ‌دهی کامل**: دسترسی به IntelliSense، بررسی خطای تایپی و مستندات درون‌کدی (JSDoc) برای **تک‌تک پراپرتی‌ها و متدها**
+- 🗂️ **پوشش کامل رویدادها**: تمام ۱۸ رویداد مستندشده + رویدادهای تأییدشده در SDK (با برچسب مشخص)
 - 💎 **فوق‌العاده سبک**: فقط فایل‌های `.d.ts` خالص (حجم کمتر از ۵۰ کیلوبایت)
 - 🌳 **ساختار Tree-Shakeable**: ساختار ماژولار برای ایمپورت جداگانه هر بخش
 - ⚡ **سازگار با همه باندلرها**: Webpack، Turbopack، Vite، Rollup و Bun
@@ -106,6 +103,8 @@ import '@eitaa/webapp-types';
 
 اکنون در هر جای پروژه، وقتی تایپ می‌کنید `window.Eitaa`، ادیتور شما به‌صورت خودکار تمام متدها، پراپرتی‌ها و توضیحات JSDoc آن‌ها را به شما نمایش می‌دهد.
 
+> نکته: `window.Eitaa` اختیاری (`optional`) تایپ شده است، چون فقط داخل محیط ایتا وجود دارد. برای دسترسی امن، ابتدا وجود آن را بررسی کنید (نمونه‌ها را ببینید).
+
 ## 🚀 نحوه استفاده
 
 ### ۱. استفاده سراسری (پیشنهادی)
@@ -138,9 +137,9 @@ import type { PopupParams } from '@eitaa/webapp-types/types/popups';
 import type { HapticFeedback } from '@eitaa/webapp-types/types/haptic-feedback';
 import type { BiometricManager } from '@eitaa/webapp-types/types/biometric';
 
-// استفاده در کد
-const myButton: BottomButton = window.Eitaa?.WebApp.MainButton;
-const theme: ThemeParams = window.Eitaa?.WebApp.themeParams;
+// استفاده در کد (چون window.Eitaa اختیاری است، تایپ نتیجه | undefined است)
+const myButton: BottomButton | undefined = window.Eitaa?.WebApp.MainButton;
+const theme: ThemeParams | undefined = window.Eitaa?.WebApp.themeParams;
 ```
 </div>
 
@@ -153,16 +152,21 @@ const theme: ThemeParams = window.Eitaa?.WebApp.themeParams;
 ```typescript
 import '@eitaa/webapp-types';
 
+const webApp = window.Eitaa?.WebApp;
+if (!webApp) {
+  throw new Error('برنامک باید داخل پیام‌رسان ایتا اجرا شود.');
+}
+
 // ۱. اعلام آماده‌سازی برنامک (مخفی کردن لودینگ)
-window.Eitaa?.WebApp.ready();
+webApp.ready();
 
 // ۲. تنظیم تم برنامک بر اساس تم ایتا
-const { themeParams, colorScheme } = window.Eitaa?.WebApp;
+const { themeParams, colorScheme } = webApp;
 console.log(`تم فعلی: ${colorScheme}`);
 console.log(`رنگ پس‌زمینه: ${themeParams.bg_color}`);
 
 // ۳. گسترش برنامک به حداکثر ارتفاع
-window.Eitaa?.WebApp.expand();
+webApp.expand();
 ```
 </div>
 
@@ -173,12 +177,16 @@ window.Eitaa?.WebApp.expand();
 ```typescript
 import '@eitaa/webapp-types';
 
-// پیکربندی دکمه اصلی
-const mainBtn = window.Eitaa?.WebApp.MainButton;
+const webApp = window.Eitaa?.WebApp;
+if (!webApp) {
+  throw new Error('برنامک باید داخل پیام‌رسان ایتا اجرا شود.');
+}
+
+// پیکربندی دکمه اصلی (رنگ‌ها از طریق setParams تنظیم می‌شوند)
+const mainBtn = webApp.MainButton;
 mainBtn
   .setText('ارسال اطلاعات')
-  .setColor('#007AFF')
-  .setTextColor('#FFFFFF')
+  .setParams({ color: '#007AFF', text_color: '#FFFFFF' })
   .enable()
   .show();
 
@@ -186,20 +194,19 @@ mainBtn
 mainBtn.onClick(() => {
   // نمایش لودینگ
   mainBtn.showProgress();
-  
+
   // شبیه‌سازی ارسال داده
   setTimeout(() => {
     mainBtn.hideProgress();
-    window.Eitaa?.WebApp.showAlert('داده‌ها با موفقیت ارسال شدند!');
-    window.Eitaa?.WebApp.close();
+    webApp.showAlert('داده‌ها با موفقیت ارسال شدند!');
+    webApp.close();
   }, 2000);
 });
 
 // پیکربندی دکمه بازگشت
-const backBtn = window.Eitaa?.WebApp.BackButton;
+const backBtn = webApp.BackButton;
 backBtn.show();
 backBtn.onClick(() => {
-  // منطق بازگشت به صفحه قبل
   console.log('دکمه بازگشت فشرده شد');
 });
 ```
@@ -228,6 +235,11 @@ window.Eitaa?.WebApp.onEvent('viewportChanged', ({ isStateStable }) => {
 window.Eitaa?.WebApp.onEvent('mainButtonClicked', () => {
   console.log('دکمه اصلی کلیک شد');
 });
+
+// گوش دادن به تغییر ناحیه امن
+window.Eitaa?.WebApp.onEvent('safeAreaChanged', () => {
+  console.log('ناحیه امن جدید:', window.Eitaa?.WebApp.safeAreaInset);
+});
 ```
 </div>
 
@@ -247,6 +259,7 @@ window.Eitaa?.WebApp.showPopup({
     { id: 'cancel', type: 'cancel' }
   ]
 }, (buttonId) => {
+  // اگر هیچ دکمه‌ای فشرده نشود، buttonId برابر null است
   if (buttonId === 'confirm') {
     console.log('کاربر تایید کرد');
   } else {
@@ -296,8 +309,13 @@ window.Eitaa?.WebApp.downloadFile({
 ```typescript
 import '@eitaa/webapp-types';
 
+const webApp = window.Eitaa?.WebApp;
+if (!webApp) {
+  throw new Error('برنامک باید داخل پیام‌رسان ایتا اجرا شود.');
+}
+
 // استفاده از شتاب‌سنج
-const accelerometer = window.Eitaa?.WebApp.Accelerometer;
+const accelerometer = webApp.Accelerometer;
 accelerometer.start({ refresh_rate: 100 }, (success) => {
   if (success) {
     console.log('شتاب‌سنج فعال شد');
@@ -306,11 +324,11 @@ accelerometer.start({ refresh_rate: 100 }, (success) => {
 });
 
 // استفاده از ژیروسکوپ
-const gyroscope = window.Eitaa?.WebApp.Gyroscope;
+const gyroscope = webApp.Gyroscope;
 gyroscope.start({ refresh_rate: 50 });
 
 // استفاده از جهت‌گیری دستگاه
-const orientation = window.Eitaa?.WebApp.DeviceOrientation;
+const orientation = webApp.DeviceOrientation;
 orientation.start({ need_absolute: true });
 console.log(`Alpha: ${orientation.alpha}, Beta: ${orientation.beta}, Gamma: ${orientation.gamma}`);
 ```
@@ -323,16 +341,14 @@ console.log(`Alpha: ${orientation.alpha}, Beta: ${orientation.beta}, Gamma: ${or
 ```typescript
 import '@eitaa/webapp-types';
 
-const haptic = window.Eitaa?.WebApp.HapticFeedback;
-
 // بازخورد ضربه
-haptic.impactOccurred('medium');
+window.Eitaa?.WebApp.HapticFeedback.impactOccurred('medium');
 
 // بازخورد اعلان (موفقیت/خطا/هشدار)
-haptic.notificationOccurred('success');
+window.Eitaa?.WebApp.HapticFeedback.notificationOccurred('success');
 
 // بازخورد تغییر انتخاب
-haptic.selectionChanged();
+window.Eitaa?.WebApp.HapticFeedback.selectionChanged();
 ```
 </div>
 
@@ -343,7 +359,12 @@ haptic.selectionChanged();
 ```typescript
 import '@eitaa/webapp-types';
 
-const biometric = window.Eitaa?.WebApp.BiometricManager;
+const webApp = window.Eitaa?.WebApp;
+if (!webApp) {
+  throw new Error('برنامک باید داخل پیام‌رسان ایتا اجرا شود.');
+}
+
+const biometric = webApp.BiometricManager;
 
 // مقداردهی اولیه
 biometric.init((success) => {
@@ -355,8 +376,7 @@ biometric.init((success) => {
         biometric.authenticate({ reason: 'لطفاً هویت خود را تایید کنید' }, (isAuthenticated, token) => {
           if (isAuthenticated && token) {
             console.log('احراز هویت موفقیت‌آمیز بود');
-            console.log('توکن:', token);
-            
+
             // ذخیره توکن برای استفاده‌های بعدی
             biometric.updateBiometricToken(token);
           }
@@ -375,22 +395,23 @@ biometric.init((success) => {
 | مسیر ایمپورت | محتوا |
 | --- | --- |
 | `@eitaa/webapp-types` | همه تایپ‌ها + افزایش سراسری `window` |
-| `@eitaa/webapp-types/types/init-data` | `WebAppInitData`, `WebAppUser` |
+| `@eitaa/webapp-types/types/init-data` | `WebAppInitData`, `WebAppUser`, `RequestedContact` |
 | `@eitaa/webapp-types/types/theme-params` | `ThemeParams` |
-| `@eitaa/webapp-types/types/buttons` | `BottomButton`, `BackButton`, `SettingsButton` |
+| `@eitaa/webapp-types/types/buttons` | `BottomButton`, `BackButton`, `SettingsButton`, `BottomButtonParams` |
 | `@eitaa/webapp-types/types/popups` | `PopupParams`, `PopupButton`, `ScanQrPopupParams` |
 | `@eitaa/webapp-types/types/safe-area` | `SafeAreaInset`, `ContentSafeAreaInset` |
 | `@eitaa/webapp-types/types/sensors` | `Accelerometer`, `Gyroscope`, `DeviceOrientation` |
 | `@eitaa/webapp-types/types/haptic-feedback` | `HapticFeedback` |
 | `@eitaa/webapp-types/types/biometric` | `BiometricManager` و پارامترهای مرتبط |
 | `@eitaa/webapp-types/types/links` | `OpenLinkOptions`, `DownloadFileParams` |
-| `@eitaa/webapp-types/types/events` | `WebAppEventType`, `WebAppEventMap` |
+| `@eitaa/webapp-types/types/events` | `WebAppEventType`, `WebAppEventMap`, `HomeScreenStatus` |
 
 ## 🔗 مستندات رسمی
 
 برای مطالعه جزئیات بیشتر درباره رفتار هر متد و ویژگی، به مستندات رسمی ایتا مراجعه کنید:
 
-- 📚 [مستندات کیت توسعه ایتا (JsSDK)](https://developer.eitaa.com/docs/Develop/JsSDK)
+- 📚 [مستندات کیت توسعه ایتا (JsSDK)](https://developer.eitaa.com/docs/Develop/JsSDK/)
+- 🧾 [داده‌های اولیه (Init Data)](https://developer.eitaa.com/docs/Develop/JsSDK/init-data)
 - 🎨 [پارامترهای تم (ThemeParams)](https://developer.eitaa.com/docs/Develop/JsSDK/theme-params)
 - 🔘 [دکمه‌ها (Buttons)](https://developer.eitaa.com/docs/Develop/JsSDK/buttons)
 - 💬 [پاپ‌آپ‌ها (Popups)](https://developer.eitaa.com/docs/Develop/JsSDK/popups)
@@ -398,6 +419,7 @@ biometric.init((success) => {
 - 📱 [سنسورها (Sensors)](https://developer.eitaa.com/docs/Develop/JsSDK/sensors)
 - 📳 [بازخورد لمسی (Haptic Feedback)](https://developer.eitaa.com/docs/Develop/JsSDK/haptic-feedback)
 - 🔐 [احراز هویت بیومتریک (Biometric Manager)](https://developer.eitaa.com/docs/Develop/JsSDK/biometric-manager)
+- 🗂️ [رویدادهای در دسترس (Events)](https://developer.eitaa.com/docs/Develop/JsSDK/events)
 - 🔗 [باز کردن لینک و دانلود فایل](https://developer.eitaa.com/docs/Develop/JsSDK/open-link-and-download)
 
 ## ⚠️ هشدار امنیتی مهم
@@ -431,10 +453,12 @@ window.Eitaa?.WebApp.openLink('https://payment-gateway.com/pay', {
 <div dir="ltr" align="left">
 
 - GitHub: [@AliGhorbaniHMD](https://github.com/AliGhorbaniHMD)
+
 </div>
 
 <div align="center">
 
 **⭐ اگر این پکیج برای شما مفید بود، لطفاً در GitHub به من ستاره بدهید! ⭐**
+
 </div>
 </div>

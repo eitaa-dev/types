@@ -1,85 +1,124 @@
-/**
- * Union type of all supported Web App event types.
- * Useful for restricting string literals to only valid event names.
- */
-export type WebAppEventType =
-  | 'themeChanged'
-  | 'viewportChanged'
-  | 'mainButtonClicked'
-  | 'secondaryButtonClicked'
-  | 'backButtonClicked'
-  | 'settingsButtonClicked'
-  | 'popupClosed'
-  | 'qrTextReceived'
-  | 'clipboardTextReceived'
-  | 'writeAccessRequested'
-  | 'contactRequested'
-  | 'biometricManagerUpdated'
-  | 'biometricAuthRequested';
+import type { RequestedContact } from './init-data.js';
 
 /**
- * Mapping of Web App event types to their respective handler signatures.
- * This interface ensures strict type safety when using `onEvent` and `offEvent` methods.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/ Eitaa WebApp SDK Docs}
+ * Status of the Web App shortcut on the device home screen.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/events Eitaa Events Docs}
+ */
+export type HomeScreenStatus = 'unsupported' | 'unknown' | 'added' | 'missed';
+
+/**
+ * Mapping of every supported event type to its handler signature.
+ * Ensures strict type safety when using `onEvent` / `offEvent`.
+ *
+ * The first group contains all events listed on the official events docs page.
+ * The second group contains events verified in `eitaa-web-app.js` but NOT listed
+ * on that page (kept for completeness and backward compatibility).
+ *
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/events Eitaa Events Docs}
  */
 export interface WebAppEventMap {
-  /** Fired when the theme settings are changed in the Eitaa app. Read new settings from `themeParams`. */
+  // ─────────────────────────────────────────────────────────────
+  // Documented events (official JsSDK events page)
+  // ─────────────────────────────────────────────────────────────
+
+  /** Theme settings changed. Read new values from `themeParams` / `colorScheme`. */
   themeChanged: () => void;
 
   /**
-   * Fired when the viewport height is changed.
-   * @param params - An object containing `isStateStable`, which is `true` if the viewport height has reached its stable state after animations or gestures.
+   * Viewport changed.
+   * `isStateStable` is `true` when resizing has finished, `false` while it continues.
    */
   viewportChanged: (params: { isStateStable: boolean }) => void;
 
-  /** Fired when the main button is pressed. */
+  /** The Web App became active (in focus), e.g. restored from minimize. */
+  activated: () => void;
+
+  /** The Web App became inactive, e.g. minimized or moved to an inactive tab. */
+  deactivated: () => void;
+
+  /** Device safe area values changed. Read new values from `safeAreaInset`. */
+  safeAreaChanged: () => void;
+
+  /** Content safe area values changed. Read new values from `contentSafeAreaInset`. */
+  contentSafeAreaChanged: () => void;
+
+  /** Main button pressed. */
   mainButtonClicked: () => void;
 
-  /** Fired when the secondary button is pressed. */
-  secondaryButtonClicked: () => void;
-
-  /** Fired when the back button is pressed. */
+  /** Back button pressed. */
   backButtonClicked: () => void;
 
-  /** Fired when the settings button in the context menu is pressed. */
+  /** Settings item in the context menu pressed. */
   settingsButtonClicked: () => void;
 
   /**
-   * Fired when a native popup is closed.
-   * @param params - An object containing the `button_id` of the pressed button, if any was pressed.
+   * Native popup closed.
+   * `button_id` is the pressed button's id, or `null` if no button was pressed.
    */
-  popupClosed: (params: { button_id?: string }) => void;
+  popupClosed: (params: { button_id: string | null }) => void;
 
-  /**
-   * Fired when the QR code scanner reads a text.
-   * @param params - An object containing the `data` read from the QR code.
-   */
+  /** QR scanner read a text code. */
   qrTextReceived: (params: { data: string }) => void;
 
-  /**
-   * Fired when clipboard text is received (after calling `readTextFromClipboard`).
-   * @param params - An object containing the `data` read from the clipboard.
-   */
-  clipboardTextReceived: (params: { data: string }) => void;
+  /** QR scanner popup closed by the user. */
+  scanQrPopupClosed: () => void;
 
-  /**
-   * Fired when the write access request is finished.
-   * @param params - An object containing the `status` of the request ('allowed' or 'cancelled').
-   */
+  /** Write access request finished. */
   writeAccessRequested: (params: { status: 'allowed' | 'cancelled' }) => void;
 
   /**
-   * Fired when the contact request is finished.
-   * @param params - An object containing the `status` of the request ('sent' or 'cancelled').
+   * Phone number request finished.
+   * `status` is documented; `response` / `responseUnsafe` are provided by the SDK
+   * when the user shares the contact (not listed on the events docs page).
    */
-  contactRequested: (params: { status: 'sent' | 'cancelled' }) => void;
+  contactRequested: (params: RequestedContact) => void;
 
-  /** Fired when the BiometricManager object is updated (e.g., when access is granted, or a token is saved/removed). */
+  /** Entered or exited fullscreen. Check `isFullscreen`. */
+  fullscreenChanged: () => void;
+
+  /**
+   * Fullscreen request failed.
+   * `error` explains the cause (e.g. `'UNSUPPORTED'`, `'ALREADY_FULLSCREEN'`).
+   */
+  fullscreenFailed: (params: { error: string }) => void;
+
+  /** Web App successfully added to the home screen. */
+  homeScreenAdded: () => void;
+
+  /** Home screen status checked. */
+  homeScreenChecked: (params: { status: HomeScreenStatus }) => void;
+
+  // ─────────────────────────────────────────────────────────────
+  // SDK-only events (verified in eitaa-web-app.js, NOT on the docs events page)
+  // ─────────────────────────────────────────────────────────────
+
+  /**
+   * Secondary button pressed.
+   * @remarks Not listed on the official events page, but fired by the SDK.
+   */
+  secondaryButtonClicked: () => void;
+
+  /**
+   * BiometricManager state updated (initialized, access granted, token saved/removed).
+   * @remarks Not listed on the official events page, but fired by the SDK.
+   */
   biometricManagerUpdated: () => void;
 
   /**
-   * Fired when the biometric authentication request is finished.
-   * @param params - An object containing `isAuthenticated` (boolean) and optionally the `biometricToken` (string) if authentication was successful.
+   * Biometric authentication finished.
+   * @remarks Not listed on the official events page, but fired by the SDK.
    */
   biometricAuthRequested: (params: { isAuthenticated: boolean; biometricToken?: string }) => void;
+
+  /**
+   * Biometric token saved or removed.
+   * @remarks Not listed on the official events page, but fired by the SDK.
+   */
+  biometricTokenUpdated: (params: { isUpdated: boolean }) => void;
 }
+
+/**
+ * Union of all supported event types.
+ * Derived from `WebAppEventMap` so the two can never drift apart.
+ */
+export type WebAppEventType = keyof WebAppEventMap;

@@ -1,6 +1,6 @@
 import './global.js';
 
-import type { WebAppInitData } from './types/init-data.js';
+import type { WebAppInitData, RequestedContact } from './types/init-data.js';
 import type { ThemeParams } from './types/theme-params.js';
 import type { BottomButton, BackButton, SettingsButton } from './types/buttons.js';
 import type { SafeAreaInset, ContentSafeAreaInset } from './types/safe-area.js';
@@ -9,7 +9,7 @@ import type { Accelerometer, DeviceOrientation, Gyroscope } from './types/sensor
 import type { BiometricManager } from './types/biometric.js';
 import type { PopupParams, ScanQrPopupParams } from './types/popups.js';
 import type { OpenLinkOptions, DownloadFileParams } from './types/links.js';
-import type { WebAppEventType, WebAppEventMap } from './types/events.js';
+import type { WebAppEventType, WebAppEventMap, HomeScreenStatus } from './types/events.js';
 
 export * from './types/init-data.js';
 export * from './types/theme-params.js';
@@ -148,7 +148,10 @@ export interface EitaaWebApp {
    */
   setBackgroundColor(color: string): void;
 
-  /** Sets the bottom bar color. */
+  /**
+   * Sets the bottom bar color.
+   * @param color - Color in `#RRGGBB` format. You can also use the keywords `bg_color`, `secondary_bg_color` and `bottom_bar_bg_color`.
+   */
   setBottomBarColor(color: string): void;
 
   /** Enables closing confirmation when the user tries to close the Web App. */
@@ -194,9 +197,9 @@ export interface EitaaWebApp {
   /**
    * Shows a native popup.
    * @param params - The popup configuration parameters.
-   * @param callback - Optional callback fired when the popup is closed, receiving the pressed button's ID.
+   * @param callback - Optional callback fired when the popup is closed, receiving the pressed button's ID, or `null` if no button was pressed.
    */
-  showPopup(params: PopupParams, callback?: (buttonId?: string) => void): void;
+  showPopup(params: PopupParams, callback?: (buttonId: string | null) => void): void;
 
   /**
    * Shows a message in a simple alert with a "Close" button.
@@ -215,9 +218,9 @@ export interface EitaaWebApp {
   /**
    * Shows a native popup for scanning a QR code.
    * @param params - The QR popup configuration parameters.
-   * @param callback - Optional callback fired when a QR code is read. Returning `true` closes the popup.
+   * @param callback - Optional callback fired when a QR code is read. Returning `true` closes the popup; returning nothing keeps it open.
    */
-  showScanQrPopup(params: ScanQrPopupParams, callback?: (data: string) => boolean): void;
+  showScanQrPopup(params: ScanQrPopupParams, callback?: (data: string) => boolean | void): void;
 
   /** Closes the native QR code scanning popup. */
   closeScanQrPopup(): void;
@@ -230,10 +233,12 @@ export interface EitaaWebApp {
 
   /**
    * Shows a native popup requesting the user's phone number.
-   * @param callback - Optional callback fired when the request is finished. First arg is boolean (shared or not), second arg is the contact data string with hash.
+   * @param callback - Optional callback fired when the request is finished. First arg is a boolean (shared or not).
+   * The docs describe the second arg as a raw contact data string (with a hash); the current SDK passes a
+   * `RequestedContact` object whose `response` field holds that string. Both shapes are covered here.
    * @remarks User login should NOT be based on phone number. Receiving a phone number is only allowed if there is a real need.
    */
-  requestContact(callback?: (shared: boolean, contactData?: string) => void): void;
+  requestContact(callback?: (shared: boolean, contactData?: string | RequestedContact) => void): void;
 
   /**
    * Informs the Eitaa app that the Web App is ready to be displayed.
@@ -252,9 +257,9 @@ export interface EitaaWebApp {
 
   /**
    * Checks the existence of the Web App on the home screen.
-   * @param callback - Optional callback receiving the status string.
+   * @param callback - Optional callback receiving the home screen status.
    */
-  checkHomeScreenStatus(callback?: (status: string) => void): void;
+  checkHomeScreenStatus(callback?: (status: HomeScreenStatus) => void): void;
 
   /** Enables screen rotation lock. */
   lockOrientation(): void;

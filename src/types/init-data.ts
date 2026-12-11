@@ -1,6 +1,6 @@
 /**
  * Represents a user object containing data about the current user.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/ Eitaa WebApp SDK Docs}
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data Eitaa Init Data Docs}
  */
 export interface WebAppUser {
   /**
@@ -28,7 +28,7 @@ export interface WebAppUser {
 
 /**
  * Raw data transferred to the Web App, convenient for data validation.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/ Eitaa WebApp SDK Docs}
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data Eitaa Init Data Docs}
  */
 export interface WebAppInitData {
   /** A unique identifier for the Web App session (optional). */
@@ -39,7 +39,7 @@ export interface WebAppInitData {
 
   /**
    * Type of the chat from which the Web App was opened.
-   * @remarks Can be either "private", "group", or "channelOrSupergroup". Returned only for Web Apps launched from direct links.
+   * @remarks Can be "private", "group", or "channelOrSupergroup". Returned only for Web Apps launched from direct links.
    */
   chat_type?: 'private' | 'group' | 'channelOrSupergroup';
 
@@ -63,4 +63,33 @@ export interface WebAppInitData {
    * @remarks **CRITICAL:** Data validation must ALWAYS be done on the server side!
    */
   hash: string;
+}
+
+/**
+ * Contact data shared via `requestContact` / the `contactRequested` event.
+ *
+ * @remarks
+ * The official docs describe the second callback argument of `requestContact` as a raw
+ * contact string (with a hash for server-side validation). The current `eitaa-web-app.js`
+ * implementation instead passes this object, whose `response` field holds that raw string.
+ * Both shapes are covered by the `requestContact` callback type.
+ *
+ * **CRITICAL:** Never trust `responseUnsafe` for authentication. Validate `response`
+ * (or `initData`) on the server, exactly like `initData`.
+ */
+export interface RequestedContact {
+  /** `'sent'` if the user shared their contact, `'cancelled'` otherwise. */
+  status: 'sent' | 'cancelled';
+
+  /**
+   * Raw contact data (query-string format) with a hash for server-side validation.
+   * @remarks Present only when `status` is `'sent'` and the contact was retrieved.
+   */
+  response?: string;
+
+  /**
+   * Parsed, unsafe version of `response`.
+   * @remarks Do NOT trust for authentication; validate `response` on the server.
+   */
+  responseUnsafe?: Record<string, unknown>;
 }
