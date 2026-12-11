@@ -1,49 +1,37 @@
 import type { RequestedContact } from './init-data.js';
 
-/**
- * Status of the Web App shortcut on the device home screen.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/events Eitaa Events Docs}
- */
+/** Status of the Web App shortcut on the device home screen. */
 export type HomeScreenStatus = 'unsupported' | 'unknown' | 'added' | 'missed';
 
 /**
- * Mapping of every supported event type to its handler signature.
- * Ensures strict type safety when using `onEvent` / `offEvent`.
- *
- * The first group contains all events listed on the official events docs page.
- * The second group contains events verified in `eitaa-web-app.js` but NOT listed
- * on that page (kept for completeness and backward compatibility).
- *
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/events Eitaa Events Docs}
+ * Every event actually emitted by eitaa-web-app.js, mapped to its real payload.
+ * Verified against the SDK source (receiveWebViewEvent + webViewEventName).
+ * Includes all 18 events on the official docs page plus the SDK-only events.
  */
 export interface WebAppEventMap {
-  // ─────────────────────────────────────────────────────────────
-  // Documented events (official JsSDK events page)
-  // ─────────────────────────────────────────────────────────────
-
-  /** Theme settings changed. Read new values from `themeParams` / `colorScheme`. */
+  /** Theme settings changed. Read `themeParams` / `colorScheme`. */
   themeChanged: () => void;
 
-  /**
-   * Viewport changed.
-   * `isStateStable` is `true` when resizing has finished, `false` while it continues.
-   */
+  /** Viewport changed. `isStateStable` is true when resizing finished. */
   viewportChanged: (params: { isStateStable: boolean }) => void;
 
-  /** The Web App became active (in focus), e.g. restored from minimize. */
+  /** Web App became active (in focus). */
   activated: () => void;
 
-  /** The Web App became inactive, e.g. minimized or moved to an inactive tab. */
+  /** Web App became inactive (minimized / inactive tab). */
   deactivated: () => void;
 
-  /** Device safe area values changed. Read new values from `safeAreaInset`. */
+  /** Device safe area changed. Read `safeAreaInset`. */
   safeAreaChanged: () => void;
 
-  /** Content safe area values changed. Read new values from `contentSafeAreaInset`. */
+  /** Content safe area changed. Read `contentSafeAreaInset`. */
   contentSafeAreaChanged: () => void;
 
   /** Main button pressed. */
   mainButtonClicked: () => void;
+
+  /** Secondary button pressed. */
+  secondaryButtonClicked: () => void;
 
   /** Back button pressed. */
   backButtonClicked: () => void;
@@ -51,10 +39,7 @@ export interface WebAppEventMap {
   /** Settings item in the context menu pressed. */
   settingsButtonClicked: () => void;
 
-  /**
-   * Native popup closed.
-   * `button_id` is the pressed button's id, or `null` if no button was pressed.
-   */
+  /** Native popup closed. `button_id` is null if no button was pressed. */
   popupClosed: (params: { button_id: string | null }) => void;
 
   /** QR scanner read a text code. */
@@ -66,59 +51,75 @@ export interface WebAppEventMap {
   /** Write access request finished. */
   writeAccessRequested: (params: { status: 'allowed' | 'cancelled' }) => void;
 
-  /**
-   * Phone number request finished.
-   * `status` is documented; `response` / `responseUnsafe` are provided by the SDK
-   * when the user shares the contact (not listed on the events docs page).
-   */
+  /** Phone number request finished. */
   contactRequested: (params: RequestedContact) => void;
 
   /** Entered or exited fullscreen. Check `isFullscreen`. */
   fullscreenChanged: () => void;
 
-  /**
-   * Fullscreen request failed.
-   * `error` explains the cause (e.g. `'UNSUPPORTED'`, `'ALREADY_FULLSCREEN'`).
-   */
+  /** Fullscreen request failed (e.g. 'UNSUPPORTED', 'ALREADY_FULLSCREEN'). */
   fullscreenFailed: (params: { error: string }) => void;
 
-  /** Web App successfully added to the home screen. */
+  /** Audio output switched between speaker and earpiece. */
+  speakerChanged: () => void;
+
+  /** Speaker toggle failed. */
+  speakerFailed: (params: { error: string }) => void;
+
+  /** Web App added to the home screen. */
   homeScreenAdded: () => void;
 
   /** Home screen status checked. */
   homeScreenChecked: (params: { status: HomeScreenStatus }) => void;
 
-  // ─────────────────────────────────────────────────────────────
-  // SDK-only events (verified in eitaa-web-app.js, NOT on the docs events page)
-  // ─────────────────────────────────────────────────────────────
+  /** File download request finished. */
+  fileDownloadRequested: (params: { status: 'downloading' | 'cancelled' }) => void;
 
-  /**
-   * Secondary button pressed.
-   * @remarks Not listed on the official events page, but fired by the SDK.
-   */
-  secondaryButtonClicked: () => void;
-
-  /**
-   * BiometricManager state updated (initialized, access granted, token saved/removed).
-   * @remarks Not listed on the official events page, but fired by the SDK.
-   */
+  /** BiometricManager state updated. */
   biometricManagerUpdated: () => void;
 
-  /**
-   * Biometric authentication finished.
-   * @remarks Not listed on the official events page, but fired by the SDK.
-   */
+  /** Biometric authentication finished. */
   biometricAuthRequested: (params: { isAuthenticated: boolean; biometricToken?: string }) => void;
 
-  /**
-   * Biometric token saved or removed.
-   * @remarks Not listed on the official events page, but fired by the SDK.
-   */
+  /** Biometric token saved or removed. */
   biometricTokenUpdated: (params: { isUpdated: boolean }) => void;
+
+  /** Accelerometer tracking started. */
+  accelerometerStarted: () => void;
+
+  /** Accelerometer tracking stopped. */
+  accelerometerStopped: () => void;
+
+  /** Accelerometer data changed. Read `Accelerometer.x/y/z`. */
+  accelerometerChanged: () => void;
+
+  /** Accelerometer failed. */
+  accelerometerFailed: (params: { error: string }) => void;
+
+  /** Device orientation tracking started. */
+  deviceOrientationStarted: () => void;
+
+  /** Device orientation tracking stopped. */
+  deviceOrientationStopped: () => void;
+
+  /** Device orientation data changed. Read `DeviceOrientation.alpha/beta/gamma`. */
+  deviceOrientationChanged: () => void;
+
+  /** Device orientation failed. */
+  deviceOrientationFailed: (params: { error: string }) => void;
+
+  /** Gyroscope tracking started. */
+  gyroscopeStarted: () => void;
+
+  /** Gyroscope tracking stopped. */
+  gyroscopeStopped: () => void;
+
+  /** Gyroscope data changed. Read `Gyroscope.x/y/z`. */
+  gyroscopeChanged: () => void;
+
+  /** Gyroscope failed. */
+  gyroscopeFailed: (params: { error: string }) => void;
 }
 
-/**
- * Union of all supported event types.
- * Derived from `WebAppEventMap` so the two can never drift apart.
- */
+/** Union of all event types actually supported by the SDK. */
 export type WebAppEventType = keyof WebAppEventMap;
