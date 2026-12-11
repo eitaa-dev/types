@@ -1,0 +1,46 @@
+{
+  "name": "@eitaa/webapp-types",
+  "version": "1.0.0",
+  "description": "Official, ultra-lightweight TypeScript type definitions for Eitaa WebApp SDK",
+  "keywords": ["eitaa", "webapp", "miniapp", "typescript", "types", "d.ts", "sdk", "declarations"],
+  "author": {
+    "name": "Ali Ghorbani",
+    "url": "https://github.com/AliGhorbaniHMD"
+  },
+  "license": "MIT",
+  "type": "module",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts" },
+    "./types/init-data": { "types": "./dist/types/init-data.d.ts" },
+    "./types/theme-params": { "types": "./dist/types/theme-params.d.ts" },
+    "./types/buttons": { "types": "./dist/types/buttons.d.ts" },
+    "./types/popups": { "types": "./dist/types/popups.d.ts" },
+    "./types/safe-area": { "types": "./dist/types/safe-area.d.ts" },
+    "./types/sensors": { "types": "./dist/types/sensors.d.ts" },
+    "./types/haptic-feedback": { "types": "./dist/types/haptic-feedback.d.ts" },
+    "./types/biometric": { "types": "./dist/types/biometric.d.ts" },
+    "./types/links": { "types": "./dist/types/links.d.ts" },
+    "./types/events": { "types": "./dist/types/events.d.ts" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "clean": "rimraf dist",
+    "build": "npm run clean && tsc"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/eitaa-dev/types.git"
+  },
+  "bugs": {
+    "url": "https://github.com/eitaa-dev/types/issues"
+  },
+  "homepage": "https://github.com/eitaa-dev/types#readme",
+  "devDependencies": {
+    "rimraf": "^6.1.4",
+    "typescript": "^7.0.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
