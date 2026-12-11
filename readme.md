@@ -117,10 +117,10 @@ import '@eitaa/webapp-types';
 ```typescript
 import '@eitaa/webapp-types';
 
-const user = window.Eitaa.WebApp.initDataUnsafe.user;
+const user = window.Eitaa?.WebApp.initDataUnsafe.user;
 console.log(user?.first_name);
 
-window.Eitaa.WebApp.MainButton.setText('تایید').show();
+window.Eitaa?.WebApp.MainButton.setText('تایید').show();
 ```
 </div>
 
@@ -139,8 +139,8 @@ import type { HapticFeedback } from '@eitaa/webapp-types/types/haptic-feedback';
 import type { BiometricManager } from '@eitaa/webapp-types/types/biometric';
 
 // استفاده در کد
-const myButton: BottomButton = window.Eitaa.WebApp.MainButton;
-const theme: ThemeParams = window.Eitaa.WebApp.themeParams;
+const myButton: BottomButton = window.Eitaa?.WebApp.MainButton;
+const theme: ThemeParams = window.Eitaa?.WebApp.themeParams;
 ```
 </div>
 
@@ -154,15 +154,15 @@ const theme: ThemeParams = window.Eitaa.WebApp.themeParams;
 import '@eitaa/webapp-types';
 
 // ۱. اعلام آماده‌سازی برنامک (مخفی کردن لودینگ)
-window.Eitaa.WebApp.ready();
+window.Eitaa?.WebApp.ready();
 
 // ۲. تنظیم تم برنامک بر اساس تم ایتا
-const { themeParams, colorScheme } = window.Eitaa.WebApp;
+const { themeParams, colorScheme } = window.Eitaa?.WebApp;
 console.log(`تم فعلی: ${colorScheme}`);
 console.log(`رنگ پس‌زمینه: ${themeParams.bg_color}`);
 
 // ۳. گسترش برنامک به حداکثر ارتفاع
-window.Eitaa.WebApp.expand();
+window.Eitaa?.WebApp.expand();
 ```
 </div>
 
@@ -174,7 +174,7 @@ window.Eitaa.WebApp.expand();
 import '@eitaa/webapp-types';
 
 // پیکربندی دکمه اصلی
-const mainBtn = window.Eitaa.WebApp.MainButton;
+const mainBtn = window.Eitaa?.WebApp.MainButton;
 mainBtn
   .setText('ارسال اطلاعات')
   .setColor('#007AFF')
@@ -190,13 +190,13 @@ mainBtn.onClick(() => {
   // شبیه‌سازی ارسال داده
   setTimeout(() => {
     mainBtn.hideProgress();
-    window.Eitaa.WebApp.showAlert('داده‌ها با موفقیت ارسال شدند!');
-    window.Eitaa.WebApp.close();
+    window.Eitaa?.WebApp.showAlert('داده‌ها با موفقیت ارسال شدند!');
+    window.Eitaa?.WebApp.close();
   }, 2000);
 });
 
 // پیکربندی دکمه بازگشت
-const backBtn = window.Eitaa.WebApp.BackButton;
+const backBtn = window.Eitaa?.WebApp.BackButton;
 backBtn.show();
 backBtn.onClick(() => {
   // منطق بازگشت به صفحه قبل
@@ -213,19 +213,19 @@ backBtn.onClick(() => {
 import '@eitaa/webapp-types';
 
 // گوش دادن به تغییر تم
-window.Eitaa.WebApp.onEvent('themeChanged', () => {
-  console.log('تم تغییر کرد:', window.Eitaa.WebApp.colorScheme);
+window.Eitaa?.WebApp.onEvent('themeChanged', () => {
+  console.log('تم تغییر کرد:', window.Eitaa?.WebApp.colorScheme);
 });
 
 // گوش دادن به تغییر viewport
-window.Eitaa.WebApp.onEvent('viewportChanged', ({ isStateStable }) => {
+window.Eitaa?.WebApp.onEvent('viewportChanged', ({ isStateStable }) => {
   if (isStateStable) {
-    console.log('ارتفاع پایدار:', window.Eitaa.WebApp.viewportStableHeight);
+    console.log('ارتفاع پایدار:', window.Eitaa?.WebApp.viewportStableHeight);
   }
 });
 
 // گوش دادن به کلیک دکمه اصلی
-window.Eitaa.WebApp.onEvent('mainButtonClicked', () => {
+window.Eitaa?.WebApp.onEvent('mainButtonClicked', () => {
   console.log('دکمه اصلی کلیک شد');
 });
 ```
@@ -239,7 +239,7 @@ window.Eitaa.WebApp.onEvent('mainButtonClicked', () => {
 import '@eitaa/webapp-types';
 
 // نمایش پاپ‌آپ با چند دکمه
-window.Eitaa.WebApp.showPopup({
+window.Eitaa?.WebApp.showPopup({
   title: 'تایید عملیات',
   message: 'آیا مطمئن هستید که می‌خواهید این عملیات را انجام دهید؟',
   buttons: [
@@ -255,10 +255,10 @@ window.Eitaa.WebApp.showPopup({
 });
 
 // نمایش هشدار ساده
-window.Eitaa.WebApp.showAlert('عملیات با موفقیت انجام شد!');
+window.Eitaa?.WebApp.showAlert('عملیات با موفقیت انجام شد!');
 
 // نمایش تایید ساده
-window.Eitaa.WebApp.showConfirm('آیا می‌خواهید ادامه دهید؟', (confirmed) => {
+window.Eitaa?.WebApp.showConfirm('آیا می‌خواهید ادامه دهید؟', (confirmed) => {
   if (confirmed) {
     console.log('کاربر OK را فشار داد');
   }
@@ -274,15 +274,15 @@ window.Eitaa.WebApp.showConfirm('آیا می‌خواهید ادامه دهید�
 import '@eitaa/webapp-types';
 
 // باز کردن لینک خارجی در مرورگر (الزامی برای درگاه پرداخت)
-window.Eitaa.WebApp.openLink('https://example.com/payment', {
+window.Eitaa?.WebApp.openLink('https://example.com/payment', {
   try_browser: true
 });
 
 // باز کردن لینک ایتا داخل برنامه
-window.Eitaa.WebApp.openEitaaLink('https://eitaa.com/channel_name');
+window.Eitaa?.WebApp.openEitaaLink('https://eitaa.com/channel_name');
 
 // دانلود فایل
-window.Eitaa.WebApp.downloadFile({
+window.Eitaa?.WebApp.downloadFile({
   url: 'https://example.com/file.pdf',
   file_name: 'document.pdf'
 });
@@ -297,7 +297,7 @@ window.Eitaa.WebApp.downloadFile({
 import '@eitaa/webapp-types';
 
 // استفاده از شتاب‌سنج
-const accelerometer = window.Eitaa.WebApp.Accelerometer;
+const accelerometer = window.Eitaa?.WebApp.Accelerometer;
 accelerometer.start({ refresh_rate: 100 }, (success) => {
   if (success) {
     console.log('شتاب‌سنج فعال شد');
@@ -306,11 +306,11 @@ accelerometer.start({ refresh_rate: 100 }, (success) => {
 });
 
 // استفاده از ژیروسکوپ
-const gyroscope = window.Eitaa.WebApp.Gyroscope;
+const gyroscope = window.Eitaa?.WebApp.Gyroscope;
 gyroscope.start({ refresh_rate: 50 });
 
 // استفاده از جهت‌گیری دستگاه
-const orientation = window.Eitaa.WebApp.DeviceOrientation;
+const orientation = window.Eitaa?.WebApp.DeviceOrientation;
 orientation.start({ need_absolute: true });
 console.log(`Alpha: ${orientation.alpha}, Beta: ${orientation.beta}, Gamma: ${orientation.gamma}`);
 ```
@@ -323,7 +323,7 @@ console.log(`Alpha: ${orientation.alpha}, Beta: ${orientation.beta}, Gamma: ${or
 ```typescript
 import '@eitaa/webapp-types';
 
-const haptic = window.Eitaa.WebApp.HapticFeedback;
+const haptic = window.Eitaa?.WebApp.HapticFeedback;
 
 // بازخورد ضربه
 haptic.impactOccurred('medium');
@@ -343,7 +343,7 @@ haptic.selectionChanged();
 ```typescript
 import '@eitaa/webapp-types';
 
-const biometric = window.Eitaa.WebApp.BiometricManager;
+const biometric = window.Eitaa?.WebApp.BiometricManager;
 
 // مقداردهی اولیه
 biometric.init((success) => {
@@ -409,7 +409,7 @@ biometric.init((success) => {
 <div dir="ltr" align="left">
 
 ```typescript
-const userId = window.Eitaa.WebApp.initDataUnsafe.user?.id;
+const userId = window.Eitaa?.WebApp.initDataUnsafe.user?.id;
 ```
 </div>
 
@@ -420,7 +420,7 @@ const userId = window.Eitaa.WebApp.initDataUnsafe.user?.id;
 <div dir="ltr" align="left">
 
 ```typescript
-window.Eitaa.WebApp.openLink('https://payment-gateway.com/pay', {
+window.Eitaa?.WebApp.openLink('https://payment-gateway.com/pay', {
   try_browser: true
 });
 ```

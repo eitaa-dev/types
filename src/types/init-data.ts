@@ -22,12 +22,12 @@ export interface WebAppUser {
    */
   language_code?: string;
 
-  /** True, if this user allowed the bot/mini app to message them. */
+  /** True, if this user allowed the bot/Web App to message them. */
   allows_write_to_pm?: true;
 }
 
 /**
- * Raw data transferred to the Mini App, convenient for data validation.
+ * Raw data transferred to the Web App, convenient for data validation.
  * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/ Eitaa WebApp SDK Docs}
  */
 export interface WebAppInitData {
@@ -38,14 +38,14 @@ export interface WebAppInitData {
   user?: WebAppUser;
 
   /**
-   * Type of the chat from which the Mini App was opened.
-   * @remarks Can be either "private", "group", or "channelOrSupergroup". Returned only for Mini Apps launched from direct links.
+   * Type of the chat from which the Web App was opened.
+   * @remarks Can be either "private", "group", or "channelOrSupergroup". Returned only for Web Apps launched from direct links.
    */
   chat_type?: 'private' | 'group' | 'channelOrSupergroup';
 
   /**
-   * A unique identifier for the chat where the Mini App was opened.
-   * @remarks Returned only for Mini Apps launched from direct links.
+   * A unique identifier for the chat where the Web App was opened.
+   * @remarks Returned only for Web Apps launched from direct links.
    */
   chat_instance?: string;
 
@@ -55,7 +55,7 @@ export interface WebAppInitData {
   /** Unix time when the form was opened. */
   auth_date: number;
 
-  /** A unique identifier that specifies which device and Eitaa account the user used to log into the app or Mini App. */
+  /** A unique identifier that specifies which device and Eitaa account the user used to log into the app or Web App. */
   device_id: string;
 
   /**

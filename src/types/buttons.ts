@@ -22,7 +22,7 @@ export interface BottomButtonParams {
   has_shine_effect?: boolean;
 }
 
-/** An object controlling the main or secondary button displayed at the bottom of the Mini App. */
+/** An object controlling the main or secondary button displayed at the bottom of the Web App. */
 export interface BottomButton {
   /** Button type. Can be 'main' or 'secondary'. */
   type: 'main' | 'secondary';
@@ -107,7 +107,7 @@ export interface BackButton {
   hide(): BackButton;
 }
 
-/** An object to control the settings item in the Mini App's context menu (three dots). */
+/** An object to control the settings item in the Web App's context menu (three dots). */
 export interface SettingsButton {
   /** Whether the context menu item is currently visible. Defaults to false. */
   isVisible: boolean;

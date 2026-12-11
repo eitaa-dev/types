@@ -24,18 +24,18 @@ export * from './types/events.js';
 
 /**
  * Main Eitaa WebApp interface.
- * Provides access to all Mini App features, properties, and methods.
+ * Provides access to all Web App features, properties, and methods.
  * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/ Eitaa WebApp SDK Docs}
  */
 export interface EitaaWebApp {
   /**
-   * A raw string of data transferred to the Mini App, suitable for data validation.
+   * A raw string of data transferred to the Web App, suitable for data validation.
    * @remarks **CRITICAL:** Data validation must ALWAYS be done on the server side!
    */
   initData: string;
 
   /**
-   * An object with parsed input data transferred to the Mini App.
+   * An object with parsed input data transferred to the Web App.
    * @remarks **WARNING:** Data in this field should NOT be trusted. You should only use `initData` data on the server and only after cryptographic validation.
    */
   initDataUnsafe: WebAppInitData;
@@ -52,16 +52,16 @@ export interface EitaaWebApp {
   /** An object containing the current theme settings used in the Eitaa app. */
   themeParams: ThemeParams;
 
-  /** If True, the Mini App is expanded to the maximum available height. If False, it occupies part of the screen. */
+  /** If True, the Web App is expanded to the maximum available height. If False, it occupies part of the screen. */
   isExpanded: boolean;
 
-  /** Indicates whether the Mini App is currently active (in focus). */
+  /** Indicates whether the Web App is currently active (in focus). */
   isActive: boolean;
 
-  /** Indicates whether the Mini App is in fullscreen mode. */
+  /** Indicates whether the Web App is in fullscreen mode. */
   isFullscreen: boolean;
 
-  /** Indicates whether audio in the Mini App is playing through the speaker (true) or earpiece (false). */
+  /** Indicates whether audio in the Web App is playing through the speaker (true) or earpiece (false). */
   isSpeakerOn: boolean;
 
   /** Indicates whether screen rotation lock is active. */
@@ -70,10 +70,10 @@ export interface EitaaWebApp {
   /** Indicates whether preventing screenshots or screen recording is active. */
   isWindowSecureEnabled: boolean;
 
-  /** The current color of the bottom bar of the Mini App. */
+  /** The current color of the bottom bar of the Web App. */
   bottomBarColor: string;
 
-  /** An object controlling the secondary button displayed at the bottom of the Mini App. */
+  /** An object controlling the secondary button displayed at the bottom of the Web App. */
   SecondaryButton: BottomButton;
 
   /** An object related to safe area insets of the screen to prevent overlap with system elements. */
@@ -83,13 +83,13 @@ export interface EitaaWebApp {
   contentSafeAreaInset: ContentSafeAreaInset;
 
   /**
-   * The current height of the visible area of the Mini App. Also available in CSS as `var(--tg-viewport-height)`.
+   * The current height of the visible area of the Web App. Also available in CSS as `var(--tg-viewport-height)`.
    * @remarks The refresh rate of this value is not sufficient to smoothly follow the bottom edge of the window. Use `viewportStableHeight` for pinning UI elements to the bottom.
    */
   viewportHeight: number;
 
   /**
-   * The height of the visible area of the Mini App in its last stable state. Also available in CSS as `var(--tg-viewport-stable-height)`.
+   * The height of the visible area of the Web App in its last stable state. Also available in CSS as `var(--tg-viewport-stable-height)`.
    * @remarks Unlike `viewportHeight`, this value does not change with user gestures or during animations.
    */
   viewportStableHeight: number;
@@ -100,19 +100,19 @@ export interface EitaaWebApp {
   /** The current background color in `#RRGGBB` format. */
   backgroundColor: string;
 
-  /** If True, a confirmation prompt is shown when the user tries to close the Mini App. */
+  /** If True, a confirmation prompt is shown when the user tries to close the Web App. */
   isClosingConfirmationEnabled: boolean;
 
-  /** If True, vertical swipes to close or minimize the Mini App are enabled. */
+  /** If True, vertical swipes to close or minimize the Web App are enabled. */
   isVerticalSwipesEnabled: boolean;
 
   /** An object to control the back button displayed in the Eitaa UI header. */
   BackButton: BackButton;
 
-  /** An object to control the main button displayed at the bottom of the Mini App. */
+  /** An object to control the main button displayed at the bottom of the Web App. */
   MainButton: BottomButton;
 
-  /** An object to control the settings item in the Mini App's context menu. */
+  /** An object to control the settings item in the Web App's context menu. */
   SettingsButton: SettingsButton;
 
   /** An object to control haptic feedback. */
@@ -143,7 +143,7 @@ export interface EitaaWebApp {
   setHeaderColor(color: string): void;
 
   /**
-   * Sets the Mini App background color.
+   * Sets the Web App background color.
    * @param color - Color in `#RRGGBB` format. You can also use the keywords `bg_color` and `secondary_bg_color`.
    */
   setBackgroundColor(color: string): void;
@@ -151,16 +151,16 @@ export interface EitaaWebApp {
   /** Sets the bottom bar color. */
   setBottomBarColor(color: string): void;
 
-  /** Enables closing confirmation when the user tries to close the Mini App. */
+  /** Enables closing confirmation when the user tries to close the Web App. */
   enableClosingConfirmation(): void;
 
-  /** Disables closing confirmation when the user tries to close the Mini App. */
+  /** Disables closing confirmation when the user tries to close the Web App. */
   disableClosingConfirmation(): void;
 
-  /** Enables vertical swipes to close or minimize the Mini App. */
+  /** Enables vertical swipes to close or minimize the Web App. */
   enableVerticalSwipes(): void;
 
-  /** Disables vertical swipes to close or minimize the Mini App. */
+  /** Disables vertical swipes to close or minimize the Web App. */
   disableVerticalSwipes(): void;
 
   /**
@@ -178,7 +178,7 @@ export interface EitaaWebApp {
   offEvent<K extends WebAppEventType>(eventType: K, eventHandler: WebAppEventMap[K]): void;
 
   /**
-   * Opens a link in an external browser. The Mini App will not be closed.
+   * Opens a link in an external browser. The Web App will not be closed.
    * @param url - The URL to open.
    * @param options - Optional settings for opening the link.
    * @remarks This method can ONLY be called in response to user interaction (e.g., a click). Payment gateways MUST be opened with this method outside the Eitaa environment.
@@ -186,7 +186,7 @@ export interface EitaaWebApp {
   openLink(url: string, options?: OpenLinkOptions): void;
 
   /**
-   * Opens an Eitaa link inside the Eitaa app. The Mini App will not be closed.
+   * Opens an Eitaa link inside the Eitaa app. The Web App will not be closed.
    * @param url - The Eitaa link to open.
    */
   openEitaaLink(url: string): void;
@@ -236,22 +236,22 @@ export interface EitaaWebApp {
   requestContact(callback?: (shared: boolean, contactData?: string) => void): void;
 
   /**
-   * Informs the Eitaa app that the Mini App is ready to be displayed.
-   * @remarks After calling this, the loading placeholder is hidden and the Mini App is shown. Call this after preload authentication and when essential UI elements are loaded.
+   * Informs the Eitaa app that the Web App is ready to be displayed.
+   * @remarks After calling this, the loading placeholder is hidden and the Web App is shown. Call this after preload authentication and when essential UI elements are loaded.
    */
   ready(): void;
 
-  /** Expands the Mini App to the maximum available height. */
+  /** Expands the Web App to the maximum available height. */
   expand(): void;
 
-  /** Closes the Mini App. */
+  /** Closes the Web App. */
   close(): void;
 
-  /** Adds the Mini App to the device's home screen. */
+  /** Adds the Web App to the device's home screen. */
   addToHomeScreen(): void;
 
   /**
-   * Checks the existence of the Mini App on the home screen.
+   * Checks the existence of the Web App on the home screen.
    * @param callback - Optional callback receiving the status string.
    */
   checkHomeScreenStatus(callback?: (status: string) => void): void;
@@ -280,6 +280,6 @@ export interface EitaaWebApp {
   /** Disables the feature that prevents taking screenshots and screen recording. */
   disableWindowSecure(): void;
 
-  /** Toggles audio playback in the Mini App between speaker and earpiece. */
+  /** Toggles audio playback in the Web App between speaker and earpiece. */
   requestToggleSpeaker(): void;
 }

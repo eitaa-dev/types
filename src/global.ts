@@ -6,8 +6,8 @@ import type { EitaaWebApp } from './index.js';
  */
 declare global {
   interface Window {
-    /** The global Eitaa WebApp object, providing access to all Mini App features. */
-    Eitaa: {
+    /** The global Eitaa WebApp object, providing access to all Web App features. */
+    Eitaa?: {
       WebApp: EitaaWebApp;
     };
   }

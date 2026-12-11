@@ -1,6 +1,6 @@
 /**
  * Contains the current theme settings of the Eitaa app.
- * The Mini App can adjust its UI to match the user's Eitaa theme in real-time.
+ * The Web App can adjust its UI to match the user's Eitaa theme in real-time.
  * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/theme-params Eitaa ThemeParams Docs}
  */
 export interface ThemeParams {
