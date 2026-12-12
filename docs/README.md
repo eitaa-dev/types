@@ -1,31 +1,43 @@
-# @eitaa/webapp-types — Documentation
+# @eitaa/webapp-types docs
 
-TypeScript type definitions for the Eitaa WebApp JsSDK (`window.Eitaa.WebApp`).
-This package contains ONLY types. This documentation covers ONLY this module.
+Types for `window.Eitaa.WebApp` (Eitaa WebApp JsSDK). Types only, no runtime code.
 
-## What this module provides
-- Global augmentation of `window.Eitaa.WebApp` (optional).
-- Exported types for every WebApp property, method, event, and parameter object.
+Read only what you need:
 
-## Reading order (module docs only)
-| File | Purpose |
+| File | Content |
 | --- | --- |
-| getting-started.md | Install the package and activate the types |
-| api-reference.md | The `WebApp` object: all 30 properties and 33 methods |
-| events.md | All events emitted by the SDK and their payloads |
-| types-reference.md | Every exported type/interface with exact fields |
-| ai-agents.md | Rules for AI agents consuming these docs |
+| [webapp.md](webapp.md) | `WebApp` properties and methods |
+| [objects.md](objects.md) | Init data, buttons, popups, theme, sensors, biometrics, haptics |
+| [events.md](events.md) | Events and payloads |
 
-## Nullability contract
-- `?` = value may be ABSENT (undefined).
-- `| null` = value is always passed but may be NULL (e.g. `buttonId: string | null`).
-- `readonly` = getter-only in the SDK; assigning throws in strict mode.
+## Setup
+```bash
+npm add -D @eitaa/webapp-types
+```
+```ts
+/// <reference types="@eitaa/webapp-types" />
+```
+Load the SDK in `<head>` before other scripts. Never copy or self-host it.
+```html
+<script src="https://developer.eitaa.com/eitaa-web-app.js"></script>
+```
 
-## Scope
-Framework integration (React, Next.js, Tailwind) and server-side security are NOT
-part of this module and are intentionally not documented here. For those, see their
-own official documentation.
+## Rules
+- Never use a member that is not listed in these docs.
+- Guard `window.Eitaa`. SDK features work only inside Eitaa, not in a normal browser.
+- `1.x+` = minimum SDK version: check `isVersionAtLeast`. `A` = Android only: provide a fallback.
+- `sdk` = not in the official docs; may change.
+- Validate `initData` and contact data on the server. Never trust `initDataUnsafe`. The validation algorithm is not covered here; do not guess it.
+- Never log in by phone number. Request it only if truly needed.
+- Remove handlers with the same function reference.
 
-## For AI agents
-Read `ai-agents.md` before using these types. Do not invent members that are not in
-api-reference / events / types-reference.
+## Example
+```ts
+const app = window.Eitaa?.WebApp;
+if (app) {
+  const onMain = () => app.showAlert('OK', () => app.close());
+  app.MainButton.setText('Send').show().onClick(onMain);
+  app.ready();
+  // teardown: app.MainButton.offClick(onMain).hide();
+}
+```

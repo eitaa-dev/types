@@ -1,6 +1,6 @@
 {
   "name": "@eitaa/webapp-types",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Complete, doc-accurate TypeScript type definitions for the Eitaa WebApp JsSDK (window.Eitaa.WebApp).",
   "keywords": ["eitaa", "webapp", "miniapp", "typescript", "types", "d.ts", "sdk", "declarations", "jssdk"],
   "author": { "name": "Ali Ghorbani", "url": "https://github.com/AliGhorbaniHMD" },
