@@ -1,95 +1,70 @@
 /**
- * Represents a user object containing data about the current user.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data Eitaa Init Data Docs}
+ * Data about the current user.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data/#webappuser}
  */
 export interface WebAppUser {
   /**
-   * A unique identifier for the user.
-   * @remarks This number may have more than 32 significant bits. It has at most 52 significant bits,
-   * so a 64-bit integer or double-precision float type is safe for storing this identifier.
+   * Unique user identifier.
+   * @remarks May exceed 32 significant bits but has at most 52, so a JS `number`
+   * (double) is safe. Do NOT use 32-bit integer types for this value.
    */
   id: number;
-
   /** User's first name. */
   first_name: string;
-
-  /** User's last name (optional). */
+  /** User's last name. Absent if not set. */
   last_name?: string;
-
-  /**
-   * IETF language tag of the user's language.
-   * @remarks Returned only in the `user` section.
-   */
+  /** IETF language tag of the user's language (e.g. "fa"). Returned only in `user`. */
   language_code?: string;
-
-  /** True, if this user allowed the bot/Web App to message them. */
+  /** Present and `true` only if the user allowed the program to message them. */
   allows_write_to_pm?: true;
 }
 
 /**
- * Raw data transferred to the Web App, convenient for data validation.
- * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data Eitaa Init Data Docs}
+ * Parsed, UNSIGNED init data. Convenience object for initial rendering only.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data/#webappuser}
+ * @remarks SECURITY: never trust this object for authentication or authorization.
+ * Validate the raw `initData` string on your SERVER (see docs/security.md).
  */
 export interface WebAppInitData {
-  /** A unique identifier for the Web App session (optional). */
+  /** Unique identifier for the Web App session. */
   query_id?: string;
-
-  /** An object containing data about the current user (optional). */
+  /** Current user data. */
   user?: WebAppUser;
-
   /**
-   * Type of the chat from which the Web App was opened.
-   * @remarks Can be "private", "group", or "channelOrSupergroup". Returned only for Web Apps launched from direct links.
-   */
-  chat_type?: 'private' | 'group' | 'channelOrSupergroup';
-
-  /**
-   * A unique identifier for the chat where the Web App was opened.
+   * Chat type the Web App was opened from.
    * @remarks Returned only for Web Apps launched from direct links.
    */
+  chat_type?: 'private' | 'group' | 'channelOrSupergroup';
+  /** Unique identifier of the chat the Web App was opened from (direct links only). */
   chat_instance?: string;
-
-  /** The value of the `start_param` parameter, also sent in the GET parameter `tgWebAppStartParam`. */
+  /** Value of `start_param`, also sent as the GET parameter `tgWebAppStartParam`. */
   start_param?: string;
-
-  /** Unix time when the form was opened. */
-  auth_date: number;
-
-  /** A unique identifier that specifies which device and Eitaa account the user used to log into the app or Web App. */
-  device_id: string;
-
   /**
-   * A hash of all passed parameters, which the app server can use to verify their validity.
-   * @remarks **CRITICAL:** Data validation must ALWAYS be done on the server side!
+   * Unix time (seconds) when the form was opened.
+   * @remarks Docs define this as an Integer. The SDK parses query-string values as
+   * strings unless they are JSON, so at runtime this may arrive as a numeric STRING.
+   * Coerce with `Number(auth_date)` before arithmetic/strict comparison.
    */
+  auth_date: number;
+  /** Identifies the device + Eitaa account used to open the app. */
+  device_id: string;
+  /** Signature of all passed parameters. Validate it server-side. */
   hash: string;
 }
 
 /**
- * Contact data shared via `requestContact` / the `contactRequested` event.
- *
- * @remarks
- * The official docs describe the second callback argument of `requestContact` as a raw
- * contact string (with a hash for server-side validation). The current `eitaa-web-app.js`
- * implementation instead passes this object, whose `response` field holds that raw string.
- * Both shapes are covered by the `requestContact` callback type.
- *
- * **CRITICAL:** Never trust `responseUnsafe` for authentication. Validate `response`
- * (or `initData`) on the server, exactly like `initData`.
+ * Contact payload delivered by `requestContact` and the `contactRequested` event.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/init-data}
+ * @remarks DOC/SDK DISCREPANCY: the docs site describes the second `requestContact`
+ * callback argument as a raw string; the actual SDK passes THIS object. The raw
+ * signed string the docs refer to is available at `.response`.
+ * SECURITY: never trust `responseUnsafe`; validate `response` server-side like `initData`.
  */
 export interface RequestedContact {
-  /** `'sent'` if the user shared their contact, `'cancelled'` otherwise. */
+  /** `'sent'` if the user shared the contact, `'cancelled'` otherwise. */
   status: 'sent' | 'cancelled';
-
-  /**
-   * Raw contact data (query-string format) with a hash for server-side validation.
-   * @remarks Present only when `status` is `'sent'` and the contact was retrieved.
-   */
+  /** Raw signed contact data (query-string with a hash). Present only when shared. */
   response?: string;
-
-  /**
-   * Parsed, unsafe version of `response`.
-   * @remarks Do NOT trust for authentication; validate `response` on the server.
-   */
+  /** Parsed, UNSAFE version of `response`. Display only; never for auth. */
   responseUnsafe?: Record<string, unknown>;
 }

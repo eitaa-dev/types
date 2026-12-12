@@ -1,48 +1,34 @@
-/** Represents a button configuration for a native popup. */
+/**
+ * A native popup button.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/popups/#popupbutton}
+ */
 export interface PopupButton {
-  /**
-   * Button identifier (0-64 characters).
-   * @remarks This ID will be returned in the callback and the `popupClosed` event when the button is pressed.
-   */
+  /** Identifier (0–64 chars), default `''`. Returned in the callback and `popupClosed`. */
   id?: string;
-
-  /**
-   * Button type. Defaults to 'default'.
-   * - `default`: A button with the default style.
-   * - `ok`: A button with the localized "OK" text.
-   * - `close`: A button with the localized "Close" text.
-   * - `cancel`: A button with the localized "Cancel" text.
-   * - `destructive`: A button with a style indicating a destructive action (e.g., "Delete").
-   */
+  /** Button style, default `'default'`. */
   type?: 'default' | 'ok' | 'close' | 'cancel' | 'destructive';
-
-  /**
-   * Text displayed on the button (0-64 characters).
-   * @remarks Required if the `type` is 'default' or 'destructive'. Irrelevant for other types.
-   */
+  /** Text (0–64 chars). REQUIRED for `'default'` and `'destructive'`; ignored otherwise. */
   text?: string;
 }
 
-/** Parameters for showing a native popup window. */
+/**
+ * Native popup configuration. Invalid values make the SDK throw.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/popups/#popupparams}
+ */
 export interface PopupParams {
-  /** Text to be displayed in the window title (0-64 characters). */
+  /** Title (0–64 chars). */
   title?: string;
-
-  /**
-   * Message to be displayed in the window body (1-256 characters).
-   * @remarks This field is required.
-   */
+  /** Message body (1–256 chars). REQUIRED. */
   message: string;
-
-  /**
-   * List of buttons to be displayed in the popup (1 to 3 buttons).
-   * @remarks Defaults to `[{"type": "close"}]` if not provided.
-   */
+  /** 1–3 buttons. Default: `[{ type: 'close' }]`. */
   buttons?: PopupButton[];
 }
 
-/** Parameters for showing a native QR code scanning popup. */
+/**
+ * QR-scanner popup configuration.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/popups/#scanqrpopupparams}
+ */
 export interface ScanQrPopupParams {
-  /** Text to be displayed under the 'Scan QR' title (0-64 characters). */
+  /** Text under the "Scan QR" title (0–64 chars). */
   text?: string;
 }

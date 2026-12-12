@@ -1,29 +1,29 @@
-/** Safe area insets of the screen to prevent overlap with system elements (e.g., notches, status bars, navigation bars). */
+/**
+ * Screen safe-area insets (px) to avoid system UI (notch, status/nav bars).
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/safe-area/#safeareainset}
+ */
 export interface SafeAreaInset {
-  /** Top padding in pixels. CSS: `var(--tg-safe-area-inset-top)` */
+  /** Top inset. CSS: `--tg-safe-area-inset-top`. */
   top: number;
-
-  /** Bottom padding in pixels. CSS: `var(--tg-safe-area-inset-bottom)` */
+  /** Bottom inset. CSS: `--tg-safe-area-inset-bottom`. */
   bottom: number;
-
-  /** Left padding in pixels. CSS: `var(--tg-safe-area-inset-left)` */
+  /** Left inset. CSS: `--tg-safe-area-inset-left`. */
   left: number;
-
-  /** Right padding in pixels. CSS: `var(--tg-safe-area-inset-right)` */
+  /** Right inset. CSS: `--tg-safe-area-inset-right`. */
   right: number;
 }
 
-/** Safe area insets of the page content to prevent overlap with Eitaa's internal UI elements. */
+/**
+ * Content safe-area insets (px) to avoid Eitaa's own UI chrome.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/safe-area/#contentsafeareainset}
+ */
 export interface ContentSafeAreaInset {
-  /** Top padding of the content area in pixels. CSS: `var(--tg-content-safe-area-inset-top)` */
+  /** Top inset. CSS: `--tg-content-safe-area-inset-top`. */
   top: number;
-
-  /** Bottom padding of the content area in pixels. CSS: `var(--tg-content-safe-area-inset-bottom)` */
+  /** Bottom inset. CSS: `--tg-content-safe-area-inset-bottom`. */
   bottom: number;
-
-  /** Left padding of the content area in pixels. CSS: `var(--tg-content-safe-area-inset-left)` */
+  /** Left inset. CSS: `--tg-content-safe-area-inset-left`. */
   left: number;
-
-  /** Right padding of the content area in pixels. CSS: `var(--tg-content-safe-area-inset-right)` */
+  /** Right inset. CSS: `--tg-content-safe-area-inset-right`. */
   right: number;
 }

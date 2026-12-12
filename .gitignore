@@ -3,3 +3,7 @@
 
 # Build Outputs
 **/dist/
+
+# Other files
+*.log
+.DS_Store

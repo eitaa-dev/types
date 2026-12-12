@@ -1,98 +1,87 @@
-/** Parameters for starting Accelerometer tracking. */
+/**
+ * Accelerometer start parameters.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#accelerometerstartparams}
+ */
 export interface AccelerometerStartParams {
-  /**
-   * Refresh rate in milliseconds.
-   * @remarks Allowed values are between 20 and 1000. Default is 1000. Note: might not be supported on all platforms, and the actual sampling rate may differ.
-   */
+  /** Refresh rate in ms (20–1000, default 1000). Actual rate may differ per platform. */
   refresh_rate?: number;
 }
 
-/** An object to control the device accelerometer. */
+/**
+ * Device accelerometer. Requires SDK >= 1.3.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#accelerometer}
+ */
 export interface Accelerometer {
-  /** Indicates whether accelerometer tracking is currently active. */
+  /** Whether tracking is active. */
   isStarted: boolean;
-
-  /** Current acceleration on the X axis in m/s². */
-  x: number;
-
-  /** Current acceleration on the Y axis in m/s². */
-  y: number;
-
-  /** Current acceleration on the Z axis in m/s². */
-  z: number;
-
-  /**
-   * Starts tracking accelerometer data.
-   * @returns The Accelerometer instance for method chaining.
-   */
+  /** X acceleration (m/s²). `null` until the first reading. */
+  x: number | null;
+  /** Y acceleration (m/s²). `null` until the first reading. */
+  y: number | null;
+  /** Z acceleration (m/s²). `null` until the first reading. */
+  z: number | null;
+  /** Starts tracking. `callback(success)` fires on start success/failure. */
   start(params?: AccelerometerStartParams, callback?: (success: boolean) => void): Accelerometer;
-
-  /**
-   * Stops tracking accelerometer data.
-   * @returns The Accelerometer instance for method chaining.
-   */
+  /** Stops tracking. `callback(success)` fires on stop. */
   stop(callback?: (success: boolean) => void): Accelerometer;
 }
 
-/** Parameters for starting Device Orientation tracking. */
+/**
+ * Device-orientation start parameters.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#deviceorientationstartparams}
+ */
 export interface DeviceOrientationStartParams {
-  /** Refresh rate in milliseconds (20-1000, default 1000). */
+  /** Refresh rate in ms (20–1000, default 1000). */
   refresh_rate?: number;
-
-  /**
-   * If true, absolute orientation data (relative to magnetic north) is requested.
-   * @remarks Enable this for compass applications. If relative data is sufficient, pass false (default). Note: Some devices may not support absolute data.
-   */
+  /** Request absolute orientation (relative to magnetic north). Default: `false`. */
   need_absolute?: boolean;
 }
 
-/** An object to control device orientation. */
+/**
+ * Device orientation. Requires SDK >= 1.3.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#deviceorientation}
+ */
 export interface DeviceOrientation {
-  /** Indicates whether device orientation tracking is active. */
+  /** Whether tracking is active. */
   isStarted: boolean;
-
-  /** Specifies whether the provided orientation data is absolute. */
+  /** Whether the data is absolute. Check this even if `need_absolute` was `true`. */
   absolute: boolean;
-
-  /** Rotation around the Z axis (alpha angle) in radians. */
-  alpha: number;
-
-  /** Rotation around the X axis (beta angle) in radians. */
-  beta: number;
-
-  /** Rotation around the Y axis (gamma angle) in radians. */
-  gamma: number;
-
-  /** Starts tracking device orientation data. @returns The DeviceOrientation instance for method chaining. */
+  /** Rotation around Z (alpha), radians. `null` until the first reading. */
+  alpha: number | null;
+  /** Rotation around X (beta), radians. `null` until the first reading. */
+  beta: number | null;
+  /** Rotation around Y (gamma), radians. `null` until the first reading. */
+  gamma: number | null;
+  /** Starts tracking. */
   start(params?: DeviceOrientationStartParams, callback?: (success: boolean) => void): DeviceOrientation;
-
-  /** Stops tracking device orientation data. @returns The DeviceOrientation instance for method chaining. */
+  /** Stops tracking. */
   stop(callback?: (success: boolean) => void): DeviceOrientation;
 }
 
-/** Parameters for starting Gyroscope tracking. */
+/**
+ * Gyroscope start parameters.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#gyroscope}
+ */
 export interface GyroscopeStartParams {
-  /** Refresh rate in milliseconds (20-1000, default 1000). */
+  /** Refresh rate in ms (20–1000, default 1000). */
   refresh_rate?: number;
 }
 
-/** An object to control the device gyroscope. */
+/**
+ * Device gyroscope. Requires SDK >= 1.3.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/sensors/#gyroscope}
+ */
 export interface Gyroscope {
-  /** Indicates whether gyroscope tracking is currently active. */
+  /** Whether tracking is active. */
   isStarted: boolean;
-
-  /** Current rotation rate around the X axis in rad/s. */
-  x: number;
-
-  /** Current rotation rate around the Y axis in rad/s. */
-  y: number;
-
-  /** Current rotation rate around the Z axis in rad/s. */
-  z: number;
-
-  /** Starts tracking gyroscope data. @returns The Gyroscope instance for method chaining. */
+  /** X rotation rate (rad/s). `null` until the first reading. */
+  x: number | null;
+  /** Y rotation rate (rad/s). `null` until the first reading. */
+  y: number | null;
+  /** Z rotation rate (rad/s). `null` until the first reading. */
+  z: number | null;
+  /** Starts tracking. */
   start(params?: GyroscopeStartParams, callback?: (success: boolean) => void): Gyroscope;
-
-  /** Stops tracking gyroscope data. @returns The Gyroscope instance for method chaining. */
+  /** Stops tracking. */
   stop(callback?: (success: boolean) => void): Gyroscope;
 }

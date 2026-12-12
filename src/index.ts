@@ -23,201 +23,169 @@ export * from './types/links.js';
 export * from './types/events.js';
 
 /**
- * Main Eitaa WebApp interface.
- * Matches the real eitaa-web-app.js API (30 properties, 33 methods) and the official docs.
+ * The `window.Eitaa` namespace exposed by the official JsSDK script.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/}
+ */
+export interface EitaaSDK {
+  /** The Web App controller. */
+  WebApp: EitaaWebApp;
+}
+
+/**
+ * Eitaa Web App controller (`window.Eitaa.WebApp`).
+ * Matches the official docs and the actual `eitaa-web-app.js` (30 properties, 33 methods).
+ *
+ * Read-only members are getter-only in the SDK; assigning to them throws in strict mode.
+ * Members marked [SDK-only] exist in the SDK but are not listed on the docs site.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/}
  */
 export interface EitaaWebApp {
-  /** Raw init data string. Validate on the server! */
-  initData: string;
-
-  /** Parsed init data. Do NOT trust for auth; validate `initData` server-side. */
-  initDataUnsafe: WebAppInitData;
-
-  /** SDK version available in the user's Eitaa app. */
-  version: string;
-
-  /** Platform of the user's Eitaa app. */
-  platform: string;
-
-  /** Current color scheme. CSS: `var(--tg-color-scheme)`. */
-  colorScheme: 'light' | 'dark';
-
-  /** Current theme settings. */
-  themeParams: ThemeParams;
-
-  /** Whether the Web App is expanded to max height. */
-  isExpanded: boolean;
-
-  /** Whether the Web App is active (in focus). */
-  isActive: boolean;
-
-  /** Whether the Web App is in fullscreen mode. */
-  isFullscreen: boolean;
-
-  /** Whether audio plays through the speaker (true) or earpiece (false). */
-  isSpeakerOn: boolean;
-
-  /** Whether screen rotation lock is active. */
+  /** Raw init data string. VALIDATE ON THE SERVER. Read-only. */
+  readonly initData: string;
+  /** Parsed init data. UNSAFE — display only. Read-only. */
+  readonly initDataUnsafe: WebAppInitData;
+  /** SDK version in the user's Eitaa app (e.g. "1.6"). Read-only. */
+  readonly version: string;
+  /** User's platform (e.g. "android", "ios", "web", "unknown"). Read-only. */
+  readonly platform: string;
+  /** Current color scheme. CSS: `--tg-color-scheme`. Read-only. */
+  readonly colorScheme: 'light' | 'dark';
+  /** Current theme colors. Read-only. */
+  readonly themeParams: ThemeParams;
+  /** Whether expanded to max height. Read-only. */
+  readonly isExpanded: boolean;
+  /** Whether active (focused). Read-only. */
+  readonly isActive: boolean;
+  /** Whether in fullscreen. Read-only. */
+  readonly isFullscreen: boolean;
+  /** Whether audio plays via speaker (`true`) or earpiece (`false`). Read-only. */
+  readonly isSpeakerOn: boolean;
+  /** Whether orientation lock is active. */
   isOrientationLocked: boolean;
-
-  /** Whether screenshot/screen-recording prevention is active. */
+  /** Whether screenshot/recording prevention is active. Default: `true`. */
   isWindowSecureEnabled: boolean;
-
   /** Current bottom bar color. */
   bottomBarColor: string;
-
-  /** Secondary button at the bottom of the Web App. */
-  SecondaryButton: BottomButton;
-
-  /** Screen safe area insets. */
-  safeAreaInset: SafeAreaInset;
-
-  /** Content safe area insets. */
-  contentSafeAreaInset: ContentSafeAreaInset;
-
-  /** Current visible height. CSS: `var(--tg-viewport-height)`. Prefer `viewportStableHeight` for pinning UI. */
-  viewportHeight: number;
-
-  /** Stable visible height. CSS: `var(--tg-viewport-stable-height)`. */
-  viewportStableHeight: number;
-
+  /** Secondary bottom button. Read-only reference. */
+  readonly SecondaryButton: BottomButton;
+  /** Screen safe-area insets. Read-only. */
+  readonly safeAreaInset: SafeAreaInset;
+  /** Content safe-area insets. Read-only. */
+  readonly contentSafeAreaInset: ContentSafeAreaInset;
+  /** Current visible height. CSS: `--tg-viewport-height`. Prefer stable height for pinning UI. Read-only. */
+  readonly viewportHeight: number;
+  /** Last stable visible height. CSS: `--tg-viewport-stable-height`. Read-only. */
+  readonly viewportStableHeight: number;
   /** Current header color (`#RRGGBB`). */
   headerColor: string;
-
   /** Current background color (`#RRGGBB`). */
   backgroundColor: string;
-
-  /** Whether a closing confirmation prompt is shown. */
+  /** Whether a closing-confirmation prompt is shown. Default: `false`. */
   isClosingConfirmationEnabled: boolean;
-
-  /** Whether vertical swipes to close/minimize are enabled. */
+  /** Whether vertical close/minimize swipes are enabled. The SDK disables them on load. */
   isVerticalSwipesEnabled: boolean;
+  /** Back button in the header. Read-only reference. */
+  readonly BackButton: BackButton;
+  /** Main bottom button. Read-only reference. */
+  readonly MainButton: BottomButton;
+  /** Settings item in the context menu. Read-only reference. */
+  readonly SettingsButton: SettingsButton;
+  /** Haptic feedback controller. Read-only reference. */
+  readonly HapticFeedback: HapticFeedback;
+  /** Accelerometer controller. Read-only reference. */
+  readonly Accelerometer: Accelerometer;
+  /** Device-orientation controller. Read-only reference. */
+  readonly DeviceOrientation: DeviceOrientation;
+  /** Gyroscope controller. Read-only reference. */
+  readonly Gyroscope: Gyroscope;
+  /** Biometric manager. Read-only reference. */
+  readonly BiometricManager: BiometricManager;
 
-  /** Back button in the Eitaa header. */
-  BackButton: BackButton;
-
-  /** Main button at the bottom of the Web App. */
-  MainButton: BottomButton;
-
-  /** Settings item in the context menu. */
-  SettingsButton: SettingsButton;
-
-  /** Haptic feedback controller. */
-  HapticFeedback: HapticFeedback;
-
-  /** Accelerometer controller. */
-  Accelerometer: Accelerometer;
-
-  /** Device orientation controller. */
-  DeviceOrientation: DeviceOrientation;
-
-  /** Gyroscope controller. */
-  Gyroscope: Gyroscope;
-
-  /** Biometric authentication manager. */
-  BiometricManager: BiometricManager;
-
-  /** True if the user's SDK version is >= the given version. */
+  /** Returns `true` if the user's SDK version is >= `version`. */
   isVersionAtLeast(version: string): boolean;
-
-  /** Set header color (`#RRGGBB`, or `bg_color` / `secondary_bg_color`). */
+  /** Sets header color (`#RRGGBB`, or `bg_color` / `secondary_bg_color`). */
   setHeaderColor(color: string): void;
-
-  /** Set background color (`#RRGGBB`, or `bg_color` / `secondary_bg_color`). */
+  /** Sets background color (`#RRGGBB`, or `bg_color` / `secondary_bg_color`). */
   setBackgroundColor(color: string): void;
-
-  /** Set bottom bar color (`#RRGGBB`, or `bg_color` / `secondary_bg_color` / `bottom_bar_bg_color`). */
+  /** Sets bottom bar color. */
   setBottomBarColor(color: string): void;
-
-  /** Enable closing confirmation. */
+  /** Enables the closing-confirmation prompt. */
   enableClosingConfirmation(): void;
-
-  /** Disable closing confirmation. */
+  /** Disables the closing-confirmation prompt. */
   disableClosingConfirmation(): void;
-
-  /** Enable vertical swipes to close/minimize. */
+  /** Enables vertical close/minimize swipes. */
   enableVerticalSwipes(): void;
-
-  /** Disable vertical swipes to close/minimize. */
+  /** Disables vertical close/minimize swipes. */
   disableVerticalSwipes(): void;
-
-  /** Set an event handler. */
+  /** Registers an event handler. Use a stable reference to remove it later. */
   onEvent<K extends WebAppEventType>(eventType: K, eventHandler: WebAppEventMap[K]): void;
-
-  /** Remove a previously set event handler. */
+  /** Removes a previously registered handler (same function reference). */
   offEvent<K extends WebAppEventType>(eventType: K, eventHandler: WebAppEventMap[K]): void;
-
-  /** Open a link in an external browser (required for payment gateways). User-interaction only. */
-  openLink(url: string, options?: OpenLinkOptions): void;
-
-  /** Open an Eitaa link inside the Eitaa app. */
-  openEitaaLink(url: string, options?: OpenEitaaLinkOptions): void;
-
-  /** Show a native popup. Callback receives the pressed button id, or null. */
-  showPopup(params: PopupParams, callback?: (buttonId: string | null) => void): void;
-
-  /** Show a simple alert with a "Close" button. */
-  showAlert(message: string, callback?: () => void): void;
-
-  /** Show a confirm popup with "OK"/"Cancel". Callback receives a boolean. */
-  showConfirm(message: string, callback?: (confirmed: boolean) => void): void;
-
-  /** Show a QR scanner popup. Return true from the callback to close it. */
-  showScanQrPopup(params: ScanQrPopupParams, callback?: (data: string) => boolean | void): void;
-
-  /** Close the QR scanner popup. */
-  closeScanQrPopup(): void;
-
-  /** Request permission to send messages to the user. */
-  requestWriteAccess(callback?: (granted: boolean) => void): void;
-
   /**
-   * Request the user's phone number.
-   * @remarks Docs describe the 2nd callback arg as a raw string; the SDK passes a
-   * `RequestedContact` object whose `response` holds that string. Both are covered.
-   * Do NOT base login on phone number.
+   * Opens a link in an external browser. User-interaction only.
+   * @remarks Payment gateways MUST be opened with this method, outside Eitaa.
    */
-  requestContact(callback?: (shared: boolean, contactData?: string | RequestedContact) => void): void;
-
-  /** Inform Eitaa the Web App is ready to be displayed. */
+  openLink(url: string, options?: OpenLinkOptions): void;
+  /** Opens an `eitaa.com` link inside Eitaa. Host must be `eitaa.com`. */
+  openEitaaLink(url: string, options?: OpenEitaaLinkOptions): void;
+  /** Shows a native popup. Callback receives the pressed button id, or `null`. */
+  showPopup(params: PopupParams, callback?: (buttonId: string | null) => void): void;
+  /** Shows a simple alert with a Close button. Callback takes no arguments. */
+  showAlert(message: string, callback?: () => void): void;
+  /** Shows an OK/Confirm popup. Callback receives whether OK was pressed. */
+  showConfirm(message: string, callback?: (confirmed: boolean) => void): void;
+  /**
+   * Shows the QR scanner. Return a truthy value from the callback to close it.
+   * `data` is `null` when the scanned payload is absent.
+   */
+  showScanQrPopup(params: ScanQrPopupParams, callback?: (data: string | null) => boolean | void): void;
+  /** Closes the QR-scanner popup. */
+  closeScanQrPopup(): void;
+  /** Requests permission to send messages to the user. Callback receives the decision. */
+  requestWriteAccess(callback?: (granted: boolean) => void): void;
+  /**
+   * Requests the user's phone number.
+   * @remarks DOC/SDK DISCREPANCY: docs describe a raw string; the SDK passes a
+   * `RequestedContact` object (raw string at `.response`). Never base login on phone.
+   */
+  requestContact(callback?: (shared: boolean, contactData: RequestedContact) => void): void;
+  /** Signals the app is ready to display (hides the loading placeholder). */
   ready(): void;
-
-  /** Expand to the maximum available height. */
+  /** Expands to the maximum available height. */
   expand(): void;
-
-  /** Close the Web App. */
+  /** Closes the Web App. */
   close(options?: CloseOptions): void;
-
-  /** Add the Web App to the device home screen. */
+  /** Adds the Web App to the device home screen. Requires SDK >= 1.3. */
   addToHomeScreen(): void;
-
-  /** Check whether the Web App exists on the home screen. */
+  /** Checks home-screen presence. Callback receives the status. Requires SDK >= 1.3. */
   checkHomeScreenStatus(callback?: (status: HomeScreenStatus) => void): void;
-
-  /** Enable screen rotation lock. */
+  /** Locks screen orientation. */
   lockOrientation(): void;
-
-  /** Disable screen rotation lock. */
+  /** Unlocks screen orientation. */
   unlockOrientation(): void;
-
-  /** Exit fullscreen mode. */
+  /** Exits fullscreen. Requires SDK >= 1.3. */
   exitFullscreen(): void;
-
-  /** Request fullscreen mode. */
+  /** Requests fullscreen. Requires SDK >= 1.3. */
   requestFullscreen(): void;
-
-  /** Request a file download. Callback receives whether downloading started. */
+  /**
+   * Requests a file download. Requires SDK >= 1.4.
+   * @remarks `callback(isDownloading)` is [SDK-only] (not on the docs site).
+   */
   downloadFile(params: DownloadFileParams, callback?: (isDownloading: boolean) => void): void;
-
-  /** Enable screenshot/screen-recording prevention. */
+  /** Enables screenshot/recording prevention. */
   enableWindowSecure(): void;
-
-  /** Disable screenshot/screen-recording prevention. */
+  /** Disables screenshot/recording prevention. */
   disableWindowSecure(): void;
-
-  /** Toggle audio between speaker and earpiece. */
+  /** Toggles audio between speaker and earpiece. Requires SDK >= 1.6. */
   requestToggleSpeaker(): void;
-
-  /** Invoke a custom server-side method. Callback receives (error, result). */
-  invokeCustomMethod(method: string, params?: Record<string, unknown>, callback?: (error: string | null, result: unknown) => void): void;
+  /**
+   * Invokes a custom server-side method.
+   * @remarks [SDK-only] Present in `eitaa-web-app.js`; not on the docs site.
+   * Callback receives `(error, result)`; either is `null` when absent.
+   */
+  invokeCustomMethod(
+    method: string,
+    params?: Record<string, unknown>,
+    callback?: (error: string | null, result: unknown) => void
+  ): void;
 }

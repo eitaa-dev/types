@@ -1,17 +1,16 @@
 {
   "name": "@eitaa/webapp-types",
-  "version": "1.2.0",
-  "description": "Official, ultra-lightweight TypeScript type definitions for Eitaa WebApp SDK",
-  "keywords": ["eitaa", "webapp", "miniapp", "typescript", "types", "d.ts", "sdk", "declarations"],
-  "author": {
-    "name": "Ali Ghorbani",
-    "url": "https://github.com/AliGhorbaniHMD"
-  },
+  "version": "2.0.0",
+  "description": "Complete, doc-accurate TypeScript type definitions for the Eitaa WebApp JsSDK (window.Eitaa.WebApp).",
+  "keywords": ["eitaa", "webapp", "miniapp", "typescript", "types", "d.ts", "sdk", "declarations", "jssdk"],
+  "author": { "name": "Ali Ghorbani", "url": "https://github.com/AliGhorbaniHMD" },
   "license": "MIT",
   "type": "module",
-  "types": "dist/index.d.ts",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts" },
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
     "./types/init-data": { "types": "./dist/types/init-data.d.ts" },
     "./types/theme-params": { "types": "./dist/types/theme-params.d.ts" },
     "./types/buttons": { "types": "./dist/types/buttons.d.ts" },
@@ -23,24 +22,17 @@
     "./types/links": { "types": "./dist/types/links.d.ts" },
     "./types/events": { "types": "./dist/types/events.d.ts" }
   },
-  "files": ["dist"],
-  "scripts": {
+  "typesVersions": { "*": { "types/*": ["dist/types/*"] } },
+  "files": ["dist", "docs"],
+   "scripts": {
     "clean": "rimraf dist",
-    "build": "npm run clean && tsc"
+    "build": "npm run clean && tsc && node scripts/write-stub.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/eitaa-dev/types.git"
-  },
-  "bugs": {
-    "url": "https://github.com/eitaa-dev/types/issues"
-  },
+  "repository": { "type": "git", "url": "git+https://github.com/eitaa-dev/types.git" },
+  "bugs": { "url": "https://github.com/eitaa-dev/types/issues" },
   "homepage": "https://github.com/eitaa-dev/types#readme",
-  "devDependencies": {
-    "rimraf": "^6.1.4",
-    "typescript": "^7.0.2"
-  },
-  "publishConfig": {
-    "access": "public"
-  }
+  "devDependencies": { "rimraf": "^6.1.4", "typescript": "^7.0.2" },
+  "publishConfig": { "access": "public" }
 }

@@ -1,126 +1,108 @@
-/** Parameters for configuring a BottomButton. */
+/**
+ * Parameters for `BottomButton.setParams`.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/buttons}
+ */
 export interface BottomButtonParams {
-  /** Button text. */
+  /** Button text (1–64 chars). Required to be non-empty when showing the button. */
   text?: string;
-
-  /** Button color in `#RRGGBB` format. */
-  color?: string;
-
-  /** Button text color in `#RRGGBB` format. */
-  text_color?: string;
-
+  /**
+   * Button color (`#RRGGBB`).
+   * @remarks SDK behavior: `false` or `null` resets it to the theme default.
+   */
+  color?: string | false | null;
+  /** Button text color (`#RRGGBB`). `false`/`null` resets to the theme default (SDK). */
+  text_color?: string | false | null;
   /** Whether the button is active (clickable). */
   is_active?: boolean;
-
-  /** Whether the button is visible. */
+  /** Whether the button is visible. Showing requires non-empty `text`. */
   is_visible?: boolean;
-
-  /** Position of the secondary button relative to the main button. */
+  /** Secondary-button position relative to the main button. Ignored for the main button. */
   position?: 'left' | 'right' | 'top' | 'bottom';
-
-  /** Whether the button has a shine effect (only for secondary button when both are active). */
+  /** Shine effect. Applies to the secondary button when both buttons are active. */
   has_shine_effect?: boolean;
 }
 
-/** An object controlling the main or secondary button displayed at the bottom of the Web App. */
+/**
+ * The main or secondary bottom button. All mutating methods return the instance
+ * for chaining. There are NO `setColor`/`setTextColor` methods — use `setParams`.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/buttons/#bottombutton}
+ */
 export interface BottomButton {
-  /** Button type. Can be 'main' or 'secondary'. */
-  type: 'main' | 'secondary';
-
-  /** Current button text. */
+  /** Which button this is. Read-only. */
+  readonly type: 'main' | 'secondary';
+  /** Current text. Default: "Continue" (main) / "Cancel" (secondary). */
   text: string;
-
-  /** Current button color. */
+  /** Current color. Default: `themeParams.button_color` (main) / bottom bar color (secondary). */
   color: string;
-
-  /** Current button text color. */
+  /** Current text color. Default: `themeParams.button_text_color` (main) / `button_color` (secondary). */
   textColor: string;
-
-  /** Whether the button is currently visible. */
+  /** Whether visible. Default: `false`. */
   isVisible: boolean;
-
-  /** Whether the button is currently active. */
+  /** Whether active. Default: `true`. */
   isActive: boolean;
-
-  /** Whether the button has a shine effect. */
+  /** Whether the shine effect is on. Default: `false`. Secondary button only. */
   hasShineEffect: boolean;
-
-  /** Position of the secondary button. */
-  position: 'left' | 'right' | 'top' | 'bottom';
-
-  /** Readonly. Indicates whether the button is currently showing a loading indicator. */
+  /**
+   * Secondary-button position. Default: `'left'`.
+   * @remarks `undefined` on the MainButton — the SDK defines this only for the secondary button.
+   */
+  position?: 'left' | 'right' | 'top' | 'bottom';
+  /** Whether a loading indicator is shown. Read-only. */
   readonly isProgressVisible: boolean;
-
-  /** Sets the button text. @returns The BottomButton instance for method chaining. */
+  /** Sets the text. */
   setText(text: string): BottomButton;
-
-  /** Registers a click event handler. @returns The BottomButton instance for method chaining. */
+  /** Registers a click handler (alias of `onEvent('mainButtonClicked'|'secondaryButtonClicked')`). */
   onClick(callback: () => void): BottomButton;
-
-  /** Removes a previously registered click event handler. @returns The BottomButton instance for method chaining. */
+  /** Removes a previously registered click handler (same function reference). */
   offClick(callback: () => void): BottomButton;
-
-  /** Makes the button visible. @returns The BottomButton instance for method chaining. */
+  /** Shows the button. Showing the main button hides it from the attachment menu. */
   show(): BottomButton;
-
-  /** Hides the button. @returns The BottomButton instance for method chaining. */
+  /** Hides the button. */
   hide(): BottomButton;
-
-  /** Makes the button active (clickable). @returns The BottomButton instance for method chaining. */
+  /** Enables (makes clickable) the button. */
   enable(): BottomButton;
-
-  /** Makes the button inactive (grayed out, not clickable). @returns The BottomButton instance for method chaining. */
+  /** Disables (grays out) the button. */
   disable(): BottomButton;
-
-  /**
-   * Shows a loading indicator on the button.
-   * @param leaveActive - If true, the button remains active while loading. Otherwise, it becomes disabled.
-   * @returns The BottomButton instance for method chaining.
-   */
+  /** Shows a loading indicator. If `leaveActive` is not `true`, the button becomes inactive. */
   showProgress(leaveActive?: boolean): BottomButton;
-
-  /** Hides the loading indicator. @returns The BottomButton instance for method chaining. */
+  /** Hides the loading indicator. */
   hideProgress(): BottomButton;
-
-  /**
-   * Sets multiple button parameters at once.
-   * @returns The BottomButton instance for method chaining.
-   */
+  /** Sets multiple parameters at once. */
   setParams(params: BottomButtonParams): BottomButton;
 }
 
-/** An object to control the back button displayed in the Eitaa UI header. */
+/**
+ * Back button in the Eitaa header.
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/buttons/#backbutton}
+ * @remarks PUBLISHING REQUIREMENT: show it on inner pages, hide it on the home page
+ * so device back navigation behaves correctly.
+ */
 export interface BackButton {
-  /** Whether the button is currently visible. Defaults to false. */
+  /** Whether visible. Default: `false`. */
   isVisible: boolean;
-
-  /** Registers a press event handler. @returns The BackButton instance for method chaining. */
+  /** Registers a press handler (alias of `onEvent('backButtonClicked')`). */
   onClick(callback: () => void): BackButton;
-
-  /** Removes a previously registered press event handler. @returns The BackButton instance for method chaining. */
+  /** Removes a previously registered press handler. */
   offClick(callback: () => void): BackButton;
-
-  /** Makes the button visible and active. @returns The BackButton instance for method chaining. */
+  /** Makes the button visible and active. */
   show(): BackButton;
-
-  /** Hides the button. @returns The BackButton instance for method chaining. */
+  /** Hides the button. */
   hide(): BackButton;
 }
 
-/** An object to control the settings item in the Web App's context menu (three dots). */
+/**
+ * Settings item in the Web App context menu (three dots).
+ * @see {@link https://developer.eitaa.com/docs/Develop/JsSDK/buttons/#settingsbutton}
+ */
 export interface SettingsButton {
-  /** Whether the context menu item is currently visible. Defaults to false. */
+  /** Whether the item is visible. Default: `false`. */
   isVisible: boolean;
-
-  /** Registers a press event handler for the settings item. @returns The SettingsButton instance for method chaining. */
+  /** Registers a press handler (alias of `onEvent('settingsButtonClicked')`). */
   onClick(callback: () => void): SettingsButton;
-
-  /** Removes a previously registered press event handler. @returns The SettingsButton instance for method chaining. */
+  /** Removes a previously registered press handler. */
   offClick(callback: () => void): SettingsButton;
-
-  /** Makes the settings item visible in the context menu. @returns The SettingsButton instance for method chaining. */
+  /** Shows the settings item. */
   show(): SettingsButton;
-
-  /** Hides the settings item in the context menu. @returns The SettingsButton instance for method chaining. */
+  /** Hides the settings item. */
   hide(): SettingsButton;
 }
