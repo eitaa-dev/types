@@ -418,10 +418,7 @@ bio.init(() => {
 
 ```md
 ## Eitaa WebApp
-Before writing any Eitaa WebApp code, READ these files:
-- node_modules/@eitaa/webapp-types/docs/README.md
-- node_modules/@eitaa/webapp-types/docs/ai-agents.md
-- node_modules/@eitaa/webapp-types/docs/api-reference.md
+Before writing any Eitaa WebApp code, READ file node_modules/@eitaa/webapp-types/docs/README.md.
 Do NOT rely on prior or Telegram knowledge; the Eitaa API differs.
 Verify against the latest official docs: https://developer.eitaa.com/docs/Develop/JsSDK/
 ```
